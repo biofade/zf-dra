@@ -31,7 +31,7 @@ def macro_ap(frame, column):
     return float(np.mean(per_target)), per_target
 
 
-def paired(a, b, n_boot=2000, seed=0):
+def paired(a, b, n_boot=1000, seed=0):
     d = np.asarray(a) - np.asarray(b)
     d = d[~np.isnan(d)]
     rng = np.random.default_rng(seed)
