@@ -9,7 +9,7 @@ pip install -r requirements.txt
 python check_zfdra_definition.py
 ```
 
-预期输出（与 `run_output.txt` 一致）：
+预期输出（与下列数值一致）：
 
 ```
 t2b_q25           max|diff| = 2.98e-08
@@ -24,6 +24,8 @@ ZF-DRA            与冻结列最大差 8.33e-17
 |---|---|
 | `check_zfdra_definition.py` | 三轴聚合与 ZF-DRA 重算（CPU，约 20 秒） |
 | `rim_reference.py` | **`support_contacts` 参考实现** |
+| `choice_loto.py` | 选择增强 LOTO（72 规则空间，复现 S14） |
+| `construction_sensitivity.py` | 构造阶梯与符号翻转（复现 S13） |
 | `evaluate.py` | 复算 macro AP、配对 bootstrap 与符号检验（依赖已锁定） |
 | `data/SCORES_CANONICAL.parquet` | 逐 run 分数（ipSAE 双向、DockQ fnat/iRMSD） |
 | `data/BASELINE_SCORES.csv` | 基线 `ipSAE q25`（ipsae_min 跨 run 25 分位） |
@@ -32,7 +34,7 @@ ZF-DRA            与冻结列最大差 8.33e-17
 | `data/COHORT_238.csv` | 评价集：238 设计 / 9 靶 / 27 正例 |
 | `data/TABLE_S3_predictor_collapse.csv` | **S3**：十个预测器的崩塌率与双向一致度 |
 | `data/TABLE_S4_gated_pool.csv` | **S4**：门控池（121 设计）的三条路线排序分值 |
-| `reviewer/` | 三线图、两阶段全表、TREM2 单模型与共识对比 |
+| 
 
 ## `support_contacts` 的完整定义
 
