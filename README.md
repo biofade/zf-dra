@@ -67,3 +67,13 @@ Spearman **1.000**。
 ## 补充表 S1-S14
 
 S1 预测器清单；S2 bootstrap 区间；S3 崩塌率；S4 门控池；S5 TREM2 单模型；S6 逐靶配对；S7 三臂重建；S8 逐靶价态；S9 LOTO 折；S10 交付名次；S11 provenance 仪器值；S12 配对基线；S13 构造阶梯；S14 选择增强 LOTO。
+
+## 界面残基表的边界
+
+data/EPITOPE_RESIDUE_CONTACTS.parquet 是发布方给出的逐设计界面残基表（1,440 设计，残基级接触计数与最小距离）。
+
+
+im_reference.py 需要的是**另一张表**：逐残基的 CA 坐标、dsasa（SASA 变化）与接触原子数。那张中间表内嵌了预测模型的坐标，未随本发布分发；若需要，可从共折叠结构按 README 上文的六步定义重算（support_contacts 的六步定义已列出）。
+
+因此本仓库中的 
+im_reference.py 提供的是**算法**，其输入需要读者自行从共折叠 PDB 生成，这一点在正文的数据可用性声明中同样写明。
