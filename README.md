@@ -24,6 +24,7 @@ ZF-DRA            与冻结列最大差 8.33e-17
 |---|---|
 | `check_zfdra_definition.py` | 三轴聚合与 ZF-DRA 重算（CPU，约 20 秒） |
 | `rim_reference.py` | **`support_contacts` 参考实现** |
+| `evaluate.py` | 复算 macro AP、配对 bootstrap 与符号检验（依赖已锁定） |
 | `data/SCORES_CANONICAL.parquet` | 逐 run 分数（ipSAE 双向、DockQ fnat/iRMSD） |
 | `data/BASELINE_SCORES.csv` | 基线 `ipSAE q25`（ipsae_min 跨 run 25 分位） |
 | `data/physicochem_features.csv` | 354 设计的 `support_contacts`（校验基准） |
@@ -59,4 +60,8 @@ Spearman **1.000**。
 ## 补充表
 
 - **S3**：十个共折叠架构的 ipSAE=0 与 Fnat=0 比例、min/max 方向相关（正文引用处）
-- **S4**：ipSAE 门控池内 121 个设计的三条路线分值，可复现正文的 0.691 / 0.778 与 0.326 / 0.111
+- **S4**：ipSAE 门控池内 121 个设计的三条路线分值，可复现正文的 0.646 / 0.778 与 0.326 / 0.111
+
+## 补充表 S1-S14
+
+S1 预测器清单；S2 bootstrap 区间；S3 崩塌率；S4 门控池；S5 TREM2 单模型；S6 逐靶配对；S7 三臂重建；S8 逐靶价态；S9 LOTO 折；S10 交付名次；S11 provenance 仪器值；S12 配对基线；S13 构造阶梯；S14 选择增强 LOTO。

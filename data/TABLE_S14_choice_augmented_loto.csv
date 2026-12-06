@@ -1,0 +1,10 @@
+target,held_out_AP,selected_rule
+BHRF1,0.29166666666666663,"t2b/(2, 1, 1)/negative/with"
+IL-7Ra,0.4895833333333333,"t2b/(2, 1, 1)/negative/with"
+Latent GDF-8,1.0,"t2b/(2, 1, 1)/negative/with"
+Nipah-G,0.5833333333333333,"t2b/(4, 1, 1)/negative/with"
+PD-L1,0.411525974025974,"t2b/(2, 1, 1)/negative/with"
+RBX1,0.5555555555555556,"t2b/(2, 1, 1)/negative/with"
+TREM2,0.3423034330011074,"t2b/(2, 1, 1)/negative/with"
+TrkA,0.41666666666666663,"t2b/(2, 1, 1)/negative/without"
+VEGF-A,0.5201048951048951,"t2b/(2, 1, 1)/negative/with"
