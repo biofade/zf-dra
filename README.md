@@ -8,6 +8,8 @@ Reproducible Protocol". Run every command from this directory.
 | command | output |
 |---|---|
 | `python table2_budget.py` | Table 2 heads, precision, enrichment and ceiling |
+| `python table1_tieavg.py` | Table 1 tie-averaged column |
+| `python permutation_holm.py` | Table S12 exact sign-flip p and Holm |
 | `python evaluate.py` | Table 1 headline metrics, the paired differences, the sign tests |
 | `python score.py data/COHORT_238.csv` | prints max |reproduced - released| for `sc_ZFDRA` |
 | `python permutation.py data/COHORT_238.csv` | within-target label-permutation null and the exact sign-flip p |
@@ -48,3 +50,5 @@ Reproducible Protocol". Run every command from this directory.
 ## License
 
 MIT. See `LICENSE`.
+
+The archived state corresponds to commit ef49770 of https://github.com/biofade/zf-dra.
