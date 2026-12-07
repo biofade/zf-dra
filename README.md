@@ -42,7 +42,7 @@ Reproducible Protocol". Run every command from this directory.
 
 `data/COHORT_238.csv` holds the 238 evaluated designs with components, scores and head flags;
 `data/SCORES_CANONICAL.parquet` holds the 71,550 cofolding runs; `data/TABLE_S*.csv` mirror the
-27 supporting tables S1-S23.
+28 supporting tables S1-S24.
 
 ## License
 
