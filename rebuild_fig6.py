@@ -27,13 +27,13 @@ for t, f in C.groupby("target"):
     rows.append(dict(target=t, composite=ap(f.h.values, f.sc_ZFDRA.values),
                      mean_ipSAE=ap(f.h.values, f.ipsae_mean.values)))
 T = pd.DataFrame(rows)
-T["delta"] = T.composite - T.mean_ipSAE
-T = T.sort_values("delta", ascending=False)
+T["ΔAP"] = T.composite - T.mean_ipSAE
+T = T.sort_values("ΔAP", ascending=False)
 fig, ax = plt.subplots(figsize=(5.2, 4.4))
-data = T[["composite", "mean_ipSAE", "delta"]].values
+data = T[["composite", "mean_ipSAE", "ΔAP"]].values
 im = ax.imshow(data, cmap="RdBu_r", vmin=-0.5, vmax=0.5, aspect="auto")
 ax.set_xticks(range(3))
-ax.set_xticklabels(["composite", "mean ipSAE", "delta"], fontsize=8)
+ax.set_xticklabels(["composite", "mean ipSAE", "ΔAP"], fontsize=8)
 ax.set_yticks(range(len(T)))
 ax.set_yticklabels(T.target, fontsize=8)
 for i in range(len(T)):

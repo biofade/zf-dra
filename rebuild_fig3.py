@@ -49,7 +49,7 @@ for col, lab, colour in [("full", "full (a+b+c)", "#D55E00"), ("noThird", "witho
     ax.plot(Ns, curve(col, Ns), color=colour, lw=1.5, label=lab)
 ax.set_xlabel("Total budget N (designs, split equally across the nine targets)", fontsize=7.5)
 ax.set_ylabel("Expected head hits", fontsize=7.5)
-ax.set_title("Ablation across the experimental budget (N = 1-39)", loc="left", fontsize=8.5)
+ax.set_title("Ablation across the experimental budget (N = 1–39)", loc="left", fontsize=8.5)
 ax.legend(fontsize=6, frameon=False, ncol=2)
 ax.tick_params(labelsize=6.5)
 ax.spines[["top", "right"]].set_visible(False)
