@@ -14,6 +14,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python construction_sensitivity.py` | the construction ladder of Table S13 |
 | `python choice_loto.py` | the choice-augmented folds of Table S14 |
 | `python head_rule_sensitivity.py` | Table S19 |
+| `python detection_endpoint.py` | Figure 7c detection values |
 | `python sabdab_check.py` | Table S16b |
 | `python rebuild_fig1.py` ... `rebuild_fig7.py` | one script per figure |
 
