@@ -1,64 +1,21 @@
 {
+  "score": "boltz2",
+  "n_designs": 36,
+  "heads": 4,
   "table": [
     {
-      "score": "chai_ptm",
-      "AP": 0.812,
-      "AP_tie": 0.812,
-      "P1": 1.0,
-      "P2": 1.0,
-      "top4_heads": 3
-    },
-    {
-      "score": "chai_iptm",
-      "AP": 0.652,
-      "AP_tie": 0.652,
-      "P1": 1.0,
-      "P2": 1.0,
-      "top4_heads": 2
-    },
-    {
-      "score": "cons_mixed",
-      "AP": 0.616,
-      "AP_tie": 0.613,
-      "P1": 1.0,
-      "P2": 1.0,
-      "top4_heads": 2
-    },
-    {
-      "score": "cons_iptm",
-      "AP": 0.466,
-      "AP_tie": 0.46,
-      "P1": 1.0,
-      "P2": 0.5,
-      "top4_heads": 1
-    },
-    {
       "score": "boltz_ipsae",
-      "AP": 0.455,
-      "AP_tie": 0.455,
-      "P1": 1.0,
-      "P2": 0.5,
-      "top4_heads": 2
-    },
-    {
-      "score": "cons_three",
-      "AP": 0.448,
-      "AP_tie": 0.446,
-      "P1": 1.0,
-      "P2": 0.5,
-      "top4_heads": 1
+      "AP": 0.43,
+      "top4_heads": 1,
+      "p_exact": 0.0416
     },
     {
       "score": "boltz_iptm",
-      "AP": 0.384,
-      "AP_tie": 0.384,
-      "P1": 1.0,
-      "P2": 0.5,
-      "top4_heads": 1
+      "AP": 0.4,
+      "top4_heads": 1,
+      "p_exact": 0.0579
     }
   ],
   "random_ap": 0.1917,
-  "boltz_ipsae": 0.43,
-  "boltz_iptm": 0.4,
-  "note": "values regenerated from TREM2_hackathon_per_design.csv; head = top decile of the 36 measured designs"
+  "source": "TREM2_hackathon_per_design.csv"
 }

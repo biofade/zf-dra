@@ -1,9 +1,8 @@
-stage,vendor_ladder,manifest_count,note
-released designs,1440,1440,every design in the vendor release
-assayed,1333,,vendor QC flag; the release reports 107 designs with no assay row
-non-control,1308,,vendor QC flag; 25 controls removed
-binding call,1242,,vendor QC flag; 66 designs without a call removed
-binding-positive,337,,vendor QC flag
-quantitative label,308,404,manifest counts every design with a quantitative label in either vendor
-all four inputs,254,,vendor QC flag
-at least ten per target,238,238,"the evaluation cohort, 9 targets and 27 heads"
+stage,manuscript,release,rule,match
+released designs,1440,1440,every row of design_summary,True
+assayed,1333,1333,every row of adaptyv/results,True
+non-control,1308,1308,results minus the 25 is_control rows,True
+binding call,1242,1242,non-control with a non-null binding field,True
+binding-positive,337,337,binding is true,True
+quantitative label,308,309,public release; the manifest adaptyv_kd flag gives 308,False
+at least ten per target,238,238,the evaluation cohort of data/COHORT_238.csv,True
