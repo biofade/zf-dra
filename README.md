@@ -16,6 +16,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python head_rule_sensitivity.py` | Table S19 |
 | `python detection_endpoint.py` | Figure 7c detection values |
 | `python sabdab_check.py` | Table S16b |
+| `python build_cohorts.py` | rebuilds the cohorts of Table 4 |
 | `python rebuild_fig1.py` ... `rebuild_fig7.py` | one script per figure |
 
 ## Layout
@@ -25,6 +26,7 @@ Reproducible Protocol". Run every command from this directory.
   `check_zfdra_definition.py`, `rim_reference.py` - controls described in Methods.
 - `rebuild_fig*.py` - one script per figure; each writes a PNG next to itself.
 - `data/RELEASE_COUNTS_1440.csv` - per-target release counts behind Table 4.
+- `data/COHORT_MANIFEST_1440.csv` - one row per released design with its inclusion flag and exclusion reason; `build_cohorts.py` rebuilds the evaluation cohorts from it.
 - `data/` - every table as CSV or Parquet, including `COHORT_238.csv`, `DETECTION_POOL_1242.csv`,
   `RULE_SPACE_41.csv` and `ABSOLUTE_KD_THRESHOLD_RESULTS.csv`.
 
