@@ -9,7 +9,7 @@ import os
 import numpy as np
 import pandas as pd
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#4A4A4A"
 
@@ -77,7 +77,7 @@ axes[1].tick_params(labelsize=6.5)
 axes[1].spines[["top", "right"]].set_visible(False)
 
 plt.tight_layout()
-fig.savefig(os.path.join(BASE, "Fig4_rebuilt.png"), dpi=400)
-fig.savefig(os.path.join(BASE, "Fig4_rebuilt.svg"))
+fig.savefig(os.path.join(BASE, "figure4.png"), dpi=400)
+fig.savefig(os.path.join(BASE, "figure4.svg"))
 print("hits at N=9/18/27 (first vendor):", [round(v, 2) for v in curve(C, "zf", np.array([9, 18, 27]))])
 print("hits at N=9/18/27 (second vendor):", [round(v, 2) for v in curve(W, "zf", np.array([9, 18, 27]))])
