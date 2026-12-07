@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Table 1 columns that need tie handling or record-derived baselines."""
+"""Table 1 tie-averaged column, with every derived column built here."""
 import os
 
 import numpy as np
@@ -8,6 +8,13 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = pd.read_csv(os.path.join(HERE, "data", "COHORT_238.csv"))
 C["h"] = C.h.astype(float)
+g = C.groupby("target")
+C["a"] = g.t2b_q25.transform(lambda s: s.rank(pct=True))
+C["b"] = g.support_contacts.transform(lambda s: (-s).rank(pct=True))
+C["c"] = g.fnat_min.transform(lambda s: s.rank(pct=True))
+C["zf"] = (C.a + 0.5 * C.b + 0.5 * C.c) / 2
+C["noCompact"] = (C.a + 0.5 * C.c) / 1.5
+C["axisMean"] = (g.ipsae_mean.transform(lambda s: s.rank(pct=True)) + 0.5 * C.b + 0.5 * C.c) / 2
 
 
 def ap(y, s):
@@ -21,7 +28,7 @@ def macro(col):
     return round(float(np.mean([ap(f.h.values, f[col].values) for _, f in C.groupby("target") if f.h.sum() > 0])), 3)
 
 
-def tie_averaged(col, draws=4000):
+def tie(col, draws=4000):
     rng = np.random.default_rng(0)
     vals = []
     for _ in range(draws):
@@ -30,7 +37,14 @@ def tie_averaged(col, draws=4000):
     return round(float(np.mean(vals)), 3)
 
 
-for col in ["sc_ZFDRA", "ipsae_mean", "sc_s_q25", "sc_RMSD", "sc_noCompact", "sc_axisMean"]:
-    print(f"{col:<10} single {macro(col):.3f}  tie-averaged {tie_averaged(col):.3f}")
-print("three-arm reconstruction", macro("sc_arm3") if "sc_arm3" in C.columns else "see Table S7")
-print("delivered order", macro("rank_pct_inv") if "rank_pct_inv" in C.columns else "see Table S10b")
+for name, col in [("ZF-DRA", "zf"), ("single-score ipSAE reference", "sc_s_q25"),
+                  ("mean ipSAE", "ipsae_mean"), ("interface RMSD (negated)", "sc_RMSD"),
+                  ("without compactness", "noCompact"), ("first axis by mean ipSAE", "axisMean")]:
+    print(f"{name:<30} single {macro(col):.3f}  tie-averaged {tie(col):.3f}")
+
+S7 = pd.read_csv(os.path.join(HERE, "data", "TABLE_S7_released_pipeline_arms.csv"))
+S10 = pd.read_csv(os.path.join(HERE, "data", "TABLE_S10b_delivered_order_by_design.csv"))
+C["arm3"] = S7.arm3.values
+C["rank_inv"] = S10.rank_pct_inv.values
+for name, col in [("reconstructed three-arm", "arm3"), ("pooled campaign rank", "rank_inv")]:
+    print(f"{name:<30} single {macro(col):.3f}  tie-averaged {tie(col, draws=1000):.3f}")
