@@ -24,6 +24,7 @@ Reproducible Protocol". Run every command from this directory.
 - `construction_sensitivity.py`, `choice_loto.py`, `head_rule_sensitivity.py`, `sabdab_check.py`,
   `check_zfdra_definition.py`, `rim_reference.py` - controls described in Methods.
 - `rebuild_fig*.py` - one script per figure; each writes a PNG next to itself.
+- `data/RELEASE_COUNTS_1440.csv` - per-target release counts behind Table 4.
 - `data/` - every table as CSV or Parquet, including `COHORT_238.csv`, `DETECTION_POOL_1242.csv`,
   `RULE_SPACE_41.csv` and `ABSOLUTE_KD_THRESHOLD_RESULTS.csv`.
 
