@@ -5,12 +5,13 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
 import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
-D = os.path.join(BASE, "SUBMISSION_PACKAGE", "04_code_and_data", "data")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 BLUE, ORANGE, GREEN, GREY = "#0072B2", "#D55E00", "#009E73", "#4A4A4A"
 
 C = pd.read_csv(os.path.join(D, "COHORT_238.csv"))

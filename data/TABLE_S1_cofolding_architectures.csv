@@ -1,11 +1,11 @@
 architecture_code,description,runs_per_design,seeds_per_design
-afm3,"AlphaFold3, local multimer build",5,5
-of3,OpenFold3,5,5
-rf3,RoseTTAFold3,5,5
-chai1,Chai-1,5,5
-af3of3,"AlphaFold3, hosted interface",5,5
+ptxv2,Protenix v2 (commercial predictor),5,5
+ef2full,"ESMFold2, full mode",5,5
+ef2fast,"ESMFold2, fast mode",5,5
+afm3,"AlphaFold-Multimer v3 through ColabFold, protein only",5,5
 boltz2,Boltz-2,5,5
-ef2fast,"ESMFold2, fast",5,5
-ef2full,"ESMFold2, full",5,5
-odde,diffusion-based open model,5,5
-ptxv2,second commercial predictor,5,5
+chai1,Chai-1,5,5
+of3,"OpenFold3, p2-155k weights",5,5
+odde,OpenDDE v1,5,5
+rf3,RoseTTAFold3,5,5
+af3of3,AlphaFold 3 architecture with OpenFold3 weights,5,5

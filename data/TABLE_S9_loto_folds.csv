@@ -1,10 +1,10 @@
-held_out,rule,train_AP,test_AP,test_P1,test_P5
-BHRF1,"tri@(1, 0.5, 0)",0.628,0.292,0.0,0.2
-IL-7Ra,"tri@(1, 0.5, 0.5)",0.599,0.49,1.0,0.2
-Latent GDF-8,"tri@(1, 0.5, 0)",0.54,1.0,1.0,0.4
-Nipah-G,t2b_q25+support_contacts@0.7,0.54,0.75,1.0,0.4
-PD-L1,"tri@(1, 0.5, 0.5)",0.609,0.412,1.0,0.2
-RBX1,"tri@(1, 0.5, 0)",0.596,0.553,1.0,0.2
-TREM2,"tri@(1, 0.5, 0)",0.619,0.364,0.0,0.4
-TrkA,"tri@(1, 0.5, 0)",0.613,0.417,0.0,0.2
-VEGF-A,"tri@(1, 0.5, 0)",0.606,0.466,1.0,0.4
+held_out,rule,train_AP,test_AP
+BHRF1,tri@t2b_q25/neg/0.5-0.5,0.623,0.292
+IL-7Ra,tri@t2b_q25/neg/0.5-0.5,0.598,0.49
+Latent GDF-8,tri@t2b_q25/neg/0.5-0.5,0.535,1.0
+Nipah-G,tri@t2b_q25/neg/0.5-0,0.537,0.833
+PD-L1,tri@t2b_q25/neg/0.5-0.5,0.608,0.412
+RBX1,tri@t2b_q25/neg/0.5-0.5,0.59,0.556
+TREM2,tri@t2b_q25/neg/0.5-0.5,0.617,0.342
+TrkA,tri@t2b_q25/neg/0.5-0,0.589,0.417
+VEGF-A,tri@t2b_q25/neg/0.5-0.5,0.595,0.52

@@ -8,10 +8,11 @@ import zipfile
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
 import numpy as np
 import pandas as pd
 
-BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = (r"F:\DSH_Galatea\Affinity_Intelligence\BINDERRANK_INDUSTRIAL_BENCHMARK\results")
 MAN = os.path.join(BASE, "SUBMISSION_PACKAGE", "01_manuscript", "ZF-DRA_Manuscript.docx")
 

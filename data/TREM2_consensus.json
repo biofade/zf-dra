@@ -1,0 +1,61 @@
+{
+  "table": [
+    {
+      "score": "chai_ptm",
+      "AP": 0.812,
+      "AP_tie": 0.812,
+      "P1": 1.0,
+      "P2": 1.0,
+      "top4_heads": 3
+    },
+    {
+      "score": "chai_iptm",
+      "AP": 0.652,
+      "AP_tie": 0.652,
+      "P1": 1.0,
+      "P2": 1.0,
+      "top4_heads": 2
+    },
+    {
+      "score": "cons_mixed",
+      "AP": 0.616,
+      "AP_tie": 0.613,
+      "P1": 1.0,
+      "P2": 1.0,
+      "top4_heads": 2
+    },
+    {
+      "score": "cons_iptm",
+      "AP": 0.466,
+      "AP_tie": 0.46,
+      "P1": 1.0,
+      "P2": 0.5,
+      "top4_heads": 1
+    },
+    {
+      "score": "boltz_ipsae",
+      "AP": 0.455,
+      "AP_tie": 0.455,
+      "P1": 1.0,
+      "P2": 0.5,
+      "top4_heads": 2
+    },
+    {
+      "score": "cons_three",
+      "AP": 0.448,
+      "AP_tie": 0.446,
+      "P1": 1.0,
+      "P2": 0.5,
+      "top4_heads": 1
+    },
+    {
+      "score": "boltz_iptm",
+      "AP": 0.384,
+      "AP_tie": 0.384,
+      "P1": 1.0,
+      "P2": 0.5,
+      "top4_heads": 1
+    }
+  ],
+  "random_ap": 0.196
+}

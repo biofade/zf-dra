@@ -5,11 +5,12 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
 import numpy as np
 import pandas as pd
 
-BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
-D = os.path.join(BASE, "SUBMISSION_PACKAGE", "04_code_and_data", "data")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 RES = r"F:\DSH_Galatea\Affinity_Intelligence\BINDERRANK_INDUSTRIAL_BENCHMARK\results"
 BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#4A4A4A"
 
