@@ -1,64 +1,59 @@
 # -*- coding: utf-8 -*-
-"""Sensitivity of the headline AP to the construction choices, with the published rule reproduced."""
+"""Construction ladder and sign flip (Supplementary Table S13).
+
+Reads data/COHORT_238.csv and prints the macro AP of each construction variant.
+"""
 import os
 
 import numpy as np
 import pandas as pd
 
-D = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\SUBMISSION_PACKAGE\04_code_and_data\data"
-SUP = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\SUBMISSION_PACKAGE\03_supplementary"
-C = pd.read_csv(os.path.join(D, "COHORT_238.csv"))
-C["h"] = C.h.astype(float)
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
-def rk(s):
-    return s.rank(pct=True)
+def rank_within_target(series, frame):
+    return series.groupby(frame["target"]).rank(pct=True)
 
 
-def ap(y, s):
-    o = np.argsort(-np.asarray(s, float), kind="stable")
-    yy = np.asarray(y, float)[o]
-    tp = np.cumsum(yy)
-    return float(((tp / np.arange(1, len(yy) + 1)) * yy).sum() / yy.sum())
+def average_precision(y, s):
+    order = np.argsort(-np.asarray(s, float), kind="stable")
+    hits = np.asarray(y, float)[order]
+    tp = np.cumsum(hits)
+    return float(((tp / np.arange(1, len(hits) + 1)) * hits).sum() / hits.sum())
 
 
-def macro(col):
-    return round(float(np.mean([ap(g.h.values, g[col].values) for t, g in C.groupby("target")
-                                if g.h.sum() > 0])), 3)
+def macro(frame, column):
+    vals = [average_precision(g.h.values, g[column].values)
+            for _, g in frame.groupby("target") if g.h.sum() > 0]
+    return float(np.mean(vals))
 
 
-G = C.groupby("target")
-C["r_t2b"] = G.t2b_q25.transform(rk)
-C["r_neg"] = G.support_contacts.transform(lambda s: (-s).rank(pct=True))
-C["r_pos"] = G.support_contacts.transform(rk)
-C["r_fnat"] = G.fnat_min.transform(rk)
-C["r_ips"] = G.ipsae_mean.transform(rk)
-C["r_irms"] = G.irms_mean.transform(rk)
+def main():
+    c = pd.read_csv(os.path.join(DATA, "COHORT_238.csv"))
+    c["h"] = c.h.astype(float)
+    c["r_t2b"] = rank_within_target(c.t2b_q25, c)
+    c["r_neg"] = rank_within_target(-c.support_contacts, c)
+    c["r_pos"] = rank_within_target(c.support_contacts, c)
+    c["r_fnat"] = rank_within_target(c.fnat_min, c)
+    c["r_ips"] = rank_within_target(c.ipsae_mean, c)
+    c["r_irms"] = rank_within_target(-c.irms_mean, c)
 
-rows = []
+    variants = {
+        "published rule": (c.r_t2b + 0.5 * c.r_neg + 0.5 * c.r_fnat) / 2.0,
+        "compactness entered positively": (c.r_t2b + 0.5 * c.r_pos + 0.5 * c.r_fnat) / 2.0,
+        "first axis = mean ipSAE": (c.r_ips + 0.5 * c.r_neg + 0.5 * c.r_fnat) / 2.0,
+        "first axis = interface RMSD (negated)": (c.r_irms + 0.5 * c.r_neg + 0.5 * c.r_fnat) / 2.0,
+        "two axes, no third term": (c.r_t2b + 0.5 * c.r_neg) / 1.5,
+        "first axis alone": c.r_t2b,
+        "incumbent min-direction q25": c.sc_s_q25,
+    }
+    rows = []
+    for name, score in variants.items():
+        c["_s"] = score
+        rows.append(dict(variant=name, macro_AP=round(macro(c, "_s"), 3)))
+    table = pd.DataFrame(rows)
+    print(table.to_string(index=False))
 
 
-def add(name, col):
-    rows.append(dict(variant=name, macro_AP=macro(col)))
-
-
-C["v_pub"] = (C.r_t2b + 0.5 * C.r_neg + 0.5 * C.r_fnat) / 2.0
-add("published rule", "v_pub")
-C["v_flip"] = (C.r_t2b + 0.5 * C.r_pos + 0.5 * C.r_fnat) / 2.0
-add("compactness entered positively", "v_flip")
-C["v_ip"] = (C.r_ips + 0.5 * C.r_neg + 0.5 * C.r_fnat) / 2.0
-add("first axis = mean ipSAE", "v_ip")
-C["v_irms"] = (C.r_irms + 0.5 * C.r_neg + 0.5 * C.r_fnat) / 2.0
-add("first axis = interface RMSD", "v_irms")
-C["v_two"] = (C.r_t2b + C.r_neg) / 2.0
-add("two axes, no third term", "v_two")
-C["v_only1"] = C.r_t2b
-add("first axis alone", "v_only1")
-C["v_t2b_q25"] = C.sc_s_q25
-add("incumbent min-direction q25", "v_t2b_q25")
-
-T = pd.DataFrame(rows)
-print(T.to_string(index=False))
-T.to_csv(os.path.join(SUP, "Table_S13_construction_sensitivity.csv"), index=False)
-pd.DataFrame(T).to_csv(os.path.join(D, "TABLE_S13_construction_sensitivity.csv"), index=False)
-print("saved S13")
+if __name__ == "__main__":
+    main()
