@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Deduplicated SAbDab check: antigens with at least ten complexes, random-head null, permutation p."""
+"""Deduplicated SAbDab check with the random-head null and permutation p (Table S16b)."""
 import math
 import os
 
@@ -34,7 +34,12 @@ for ag, x in d.groupby("antigen"):
     if 0 < y.sum() < len(y):
         blocks.append((x, y))
 null = float(np.mean([expected_random_ap(len(x), int(y.sum())) for x, y in blocks]))
-print("complexes:", sum(len(x) for x, _ in blocks), "| antigens:", len(blocks), "| random expectation:", round(null, 3))
+rng = np.random.default_rng(0)
+print("complexes:", sum(len(x) for x, _ in blocks), "| antigens:", len(blocks), "| null:", round(null, 3))
 for feat, sign in [("n_contacts", -1), ("n_iface_res_b", -1), ("gini_contacts", 1), ("frac_satisfied", 1)]:
     obs = float(np.mean([ap(y, sign * x[feat].values) for x, y in blocks]))
-    print(f"{feat:<16} AUPRC {obs:.3f}")
+    perm = []
+    for _ in range(1000):
+        perm.append(np.mean([ap(rng.permutation(y), sign * x[feat].values) for x, y in blocks]))
+    p = float((np.sum(np.array(perm) >= obs) + 1) / (len(perm) + 1))
+    print(f"{feat:<16} AUPRC {obs:.3f}  p_perm {p:.3f}")
