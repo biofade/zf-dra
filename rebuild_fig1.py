@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
-PKG = os.path.join(BASE, "SUBMISSION_PACKAGE")
-D = os.path.join(PKG, "04_code_and_data", "data")
-CODE = os.path.join(PKG, "04_code_and_data")
+BASE = os.path.dirname(os.path.abspath(__file__))
+PKG = BASE
+D = os.path.join(BASE, "data")
+CODE = BASE
 MAN = os.path.join(PKG, "01_manuscript", "ZF-DRA_Manuscript.docx")
 
 C = pd.read_csv(os.path.join(D, "COHORT_238.csv"))
@@ -74,7 +74,7 @@ ax2.set_title("b  Hits against total budget", loc="left", fontsize=7.5)
 ax2.legend(fontsize=6.5, frameon=False)
 ax2.tick_params(labelsize=6.5)
 ax2.spines[["top", "right"]].set_visible(False)
-fig.savefig(os.path.join(BASE, "Fig1_v3.png"), dpi=400)
+fig.savefig(os.path.join(BASE, "figure1.png"), dpi=400)
 
 # ---------------- Figure 7 (three panels)
 W = pd.read_csv(os.path.join(D, "TABLE_S17b_vendor2_paired_subset.csv"))
@@ -140,16 +140,6 @@ axes[2].set_ylabel("Macro average precision", fontsize=6.5)
 axes[2].tick_params(labelsize=5.5)
 axes[2].spines[["top", "right"]].set_visible(False)
 plt.subplots_adjust(bottom=0.28, wspace=0.45)
-fig.savefig(os.path.join(BASE, "Fig7_v4.png"), dpi=400)
-print("figures redrawn: Fig1_v3.png, Fig7_v4.png")
+fig.savefig(os.path.join(BASE, "figure7.png"), dpi=400)
+print("figure written")
 
-# ---------------- swap into the manuscript
-swap = {"word/media/image12.png": os.path.join(BASE, "Fig1_v3.png"),
-        "word/media/image13.png": os.path.join(BASE, "Fig7_v4.png")}
-tmp = MAN + ".tmp"
-with zipfile.ZipFile(MAN) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
-    for it in zin.infolist():
-        src = swap.get(it.filename)
-        zout.writestr(it, open(src, "rb").read() if src else zin.read(it.filename))
-shutil.move(tmp, MAN)
-print("Figure 1 and Figure 7 swapped")

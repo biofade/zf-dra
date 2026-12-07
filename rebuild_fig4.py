@@ -10,10 +10,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
-PKG = os.path.join(BASE, "SUBMISSION_PACKAGE")
-D = os.path.join(PKG, "04_code_and_data", "data")
-CODE = os.path.join(PKG, "04_code_and_data")
+BASE = os.path.dirname(os.path.abspath(__file__))
+PKG = BASE
+D = os.path.join(BASE, "data")
+CODE = BASE
 MAN = os.path.join(PKG, "01_manuscript", "ZF-DRA_Manuscript.docx")
 
 C = pd.read_csv(os.path.join(D, "COHORT_238.csv"))
@@ -50,10 +50,10 @@ ax.legend(fontsize=6, frameon=False, ncol=2)
 ax.tick_params(labelsize=6.5)
 ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
-fig.savefig(os.path.join(BASE, "Fig4_v3.png"), dpi=400)
-print("Fig4_v3.png written")
+fig.savefig(os.path.join(BASE, "figure4.png"), dpi=400)
+print("figure4.png written")
 
-swap = {"word/media/image5.png": os.path.join(BASE, "Fig4_v3.png")}
+swap = {"word/media/image5.png": os.path.join(BASE, "figure4.png")}
 tmp = MAN + ".tmp"
 with zipfile.ZipFile(MAN) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
     for it in zin.infolist():
