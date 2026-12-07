@@ -29,6 +29,31 @@ def macro(df, col):
     return float(np.mean([ap(f.h.values, f[col].values) for _, f in df.groupby("target") if f.h.sum() > 0]))
 
 
+
+# detection endpoint, computed from the archived pool
+Pd = pd.read_csv(os.path.join(HERE, "data", "DETECTION_POOL_1242.csv")).dropna(
+    subset=["ipsae_min", "t2b_q25", "fnat_min"])
+gd = Pd.groupby("target")
+Pd["r_ip"] = gd.ipsae_min.transform(lambda s: s.rank(pct=True))
+Pd["r_t2b"] = gd.t2b_q25.transform(lambda s: s.rank(pct=True))
+Pd["r_fn"] = gd.fnat_min.transform(lambda s: s.rank(pct=True))
+Pd["two"] = (Pd.r_t2b + Pd.r_fn) / 2
+
+
+def dmacro(col):
+    return float(np.mean([ap(f.binding.values, f[col].values) for _, f in Pd.groupby("target")
+                          if f.binding.sum() > 0]))
+
+
+rng = np.random.default_rng(0)
+nulls = []
+for _ in range(1000):
+    q = Pd.copy()
+    q["binding"] = q.groupby("target").binding.transform(lambda s: rng.permutation(s.values))
+    nulls.append(float(np.mean([ap(f.binding.values, f["two"].values) for _, f in q.groupby("target")
+                                if f.binding.sum() > 0])))
+DET_NULL = round(float(np.percentile(nulls, 95)), 3)
+
 MULTI = ["Latent GDF-8", "Nipah-G", "VEGF-A"]
 folds = [("first vendor", macro(C, "sc_ZFDRA"), macro(C, "ipsae_mean")),
          ("second vendor", macro(W, "zf"), macro(W, "ipsae_mean")),
@@ -36,7 +61,7 @@ folds = [("first vendor", macro(C, "sc_ZFDRA"), macro(C, "ipsae_mean")),
          ("multimeric", macro(C[C.target.isin(MULTI)], "sc_ZFDRA"), macro(C[C.target.isin(MULTI)], "ipsae_mean"))]
 C["tercile"] = pd.qcut(C.binder_length, 3, labels=["short", "middle", "long"])
 terc = [(str(k), macro(g, "sc_ZFDRA"), macro(g, "binder_length")) for k, g in C.groupby("tercile", observed=True)]
-tasks = [("ipSAE", 0.522), ("two-axis", 0.459), ("ipSAE", macro(C, "ipsae_mean")), ("three-axis", macro(C, "sc_ZFDRA"))]
+tasks = [("ipSAE (detection)", round(dmacro("r_ip"), 3)), ("two-axis (detection)", round(dmacro("two"), 3)), ("ipSAE (screening)", macro(C, "ipsae_mean")), ("three-axis (screening)", macro(C, "sc_ZFDRA"))]
 
 fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.6))
 x = np.arange(len(folds))
@@ -66,7 +91,7 @@ cols = ["#0072B2", "#8FBEDC", "#0072B2", "#D55E00"]
 axes[2].bar(pos, [v for _, v in tasks], 0.48, color=cols)
 for pp, (_, v) in zip(pos, tasks):
     axes[2].text(pp, v + 0.012, f"{v:.3f}", ha="center", fontsize=5)
-axes[2].axhline(0.378, color="#4A4A4A", ls=":", lw=0.8)
+axes[2].axhline(DET_NULL, color="#4A4A4A", ls=":", lw=0.8)
 axes[2].set_xticks(pos)
 axes[2].set_xticklabels([t[0] for t in tasks], fontsize=5.2, rotation=20)
 axes[2].set_ylim(0, 0.68)
