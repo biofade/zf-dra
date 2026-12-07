@@ -7,6 +7,7 @@ Reproducible Protocol". Run every command from this directory.
 
 | command | output |
 |---|---|
+| `python table2_budget.py` | Table 2 heads, precision, enrichment and ceiling |
 | `python evaluate.py` | Table 1 headline metrics, the paired differences, the sign tests |
 | `python score.py data/COHORT_238.csv` | prints max |reproduced - released| for `sc_ZFDRA` |
 | `python permutation.py data/COHORT_238.csv` | within-target label-permutation null and the exact sign-flip p |

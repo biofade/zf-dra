@@ -38,7 +38,7 @@ for x0, x1 in [(28.5, 36.8), (64.0, 72.2)]:
 
 ax.text(50, 20, "Fixed-weight rank aggregation", ha="center", va="center", fontsize=5.8, color="#1A1A1A")
 ax.plot([4, 96], [13.5, 13.5], color=GREY, lw=0.4)
-ax.text(50, 7.5, "screening in a bound pool; detection out of scope", ha="center", va="center",
+ax.text(50, 7.5, "screening inside an already-bound pool; binder detection out of scope", ha="center", va="center",
         fontsize=5.0, style="italic", color="#1A1A1A")
 
 fig.savefig(os.path.join(BASE, "TOC_graphic.png"), dpi=600)
