@@ -68,12 +68,14 @@ Spearman **1.000**。
 
 S1 预测器清单；S2 bootstrap 区间；S3 崩塌率；S4 门控池；S5 TREM2 单模型；S6 逐靶配对；S7 三臂重建；S8 逐靶价态；S9 LOTO 折；S10 交付名次；S11 provenance 仪器值；S12 配对基线；S13 构造阶梯；S14 选择增强 LOTO。
 
-## 界面残基表的边界
+## 界面残基表
 
-data/EPITOPE_RESIDUE_CONTACTS.parquet 是发布方给出的逐设计界面残基表（1,440 设计，残基级接触计数与最小距离）。
+data/INTERFACE_RESIDUES_238.parquet：238 个评价设计的逐残基表（CA 坐标、接触原子数、dSASA、是否界面）。
 
+im_reference.py 在这张表上运行，复现 COHORT_238.csv 的 support_contacts，238 个设计**最大绝对差 0.0**：
 
-im_reference.py 需要的是**另一张表**：逐残基的 CA 坐标、dsasa（SASA 变化）与接触原子数。那张中间表内嵌了预测模型的坐标，未随本发布分发；若需要，可从共折叠结构按 README 上文的六步定义重算（support_contacts 的六步定义已列出）。
+`
+python rim_reference.py data/INTERFACE_RESIDUES_238.parquet
+`
 
-因此本仓库中的 
-im_reference.py 提供的是**算法**，其输入需要读者自行从共折叠 PDB 生成，这一点在正文的数据可用性声明中同样写明。
+data/EPITOPE_RESIDUE_CONTACTS.parquet 是发布方给出的 1,440 设计残基级接触表（接触计数与最小距离），用于核对接触数，不含坐标。
