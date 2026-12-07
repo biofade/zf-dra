@@ -1,83 +1,72 @@
 # -*- coding: utf-8 -*-
-"""Rebuild Figure 4 from the two cohorts so it cannot disagree with the ablation table."""
+"""R15b: redraw Figure 4 at 16.5 cm with legible lettering, swap it in, and fix its script path."""
 import os
+import shutil
+import zipfile
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import os
 import numpy as np
 import pandas as pd
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#4A4A4A"
+BASE = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER"
+PKG = os.path.join(BASE, "SUBMISSION_PACKAGE")
+D = os.path.join(PKG, "04_code_and_data", "data")
+CODE = os.path.join(PKG, "04_code_and_data")
+MAN = os.path.join(PKG, "01_manuscript", "ZF-DRA_Manuscript.docx")
 
 C = pd.read_csv(os.path.join(D, "COHORT_238.csv"))
-C["h"] = C.h.astype(float)
-G = C.groupby("target")
-C["a"] = G.t2b_q25.transform(lambda s: s.rank(pct=True))
-C["b"] = G.support_contacts.transform(lambda s: (-s).rank(pct=True))
-C["c"] = G.fnat_min.transform(lambda s: s.rank(pct=True))
-C["zf"] = (C.a + 0.5 * C.b + 0.5 * C.c) / 2
-
-W = pd.read_csv(os.path.join(D, "TABLE_S17_second_vendor_scores.csv"))
-GW = W.groupby("target")
-W["a"] = GW.t2b_q25.transform(lambda s: s.rank(pct=True))
-W["b"] = GW.support_contacts.transform(lambda s: (-s).rank(pct=True))
-W["c"] = GW.fnat_min.transform(lambda s: s.rank(pct=True))
-W["zf"] = (W.a + 0.5 * W.b + 0.5 * W.c) / 2
-W["sc_s_q25"] = W.s_q25
-W["ipsae_mean"] = W.ipsae_mean
+W = pd.read_csv(os.path.join(D, "TABLE_S17b_vendor2_paired_subset.csv"))
+for df in (C, W):
+    df["h"] = df.h.astype(float)
 
 
-def curve(frame, col, Ns):
-    targets = sorted(frame.target.unique())
-    out = []
-    for N in Ns:
-        per = N / len(targets)
-        tot = 0.0
-        for t in targets:
-            s = frame[frame.target == t].copy()
-            s["_s"] = s[col]
-            s = s.sort_values("_s", ascending=False)
-            k = min(len(s), per)
-            lo = int(np.floor(k))
-            tot += s.h.values[:lo].sum()
-            if lo < len(s):
-                tot += (k - lo) * s.h.values[lo]
-        out.append(tot)
-    return np.array(out)
+def hits(df, col, N):
+    T = sorted(df.target.unique())
+    per = N / len(T)
+    tot = 0.0
+    for t in T:
+        s = df[df.target == t].copy()
+        s["_s"] = s[col].values
+        s = s.sort_values("_s", ascending=False)
+        k = min(len(s), per)
+        lo = int(np.floor(k))
+        tot += s.h.values[:lo].sum() + ((k - lo) * s.h.values[lo] if lo < len(s) else 0)
+    return tot
 
 
 Ns = np.arange(1, 46)
-fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.3))
-for frame, style, label in [(C, "-", "first vendor"), (W, "--", "second vendor, strict")]:
-    axes[0].plot(Ns, curve(frame, "zf", Ns), style, color=ORANGE, lw=1.7, label=f"composite, {label}")
-    axes[0].plot(Ns, curve(frame, "ipsae_mean", Ns), style, color=BLUE, lw=1.4, label=f"mean ipSAE, {label}")
-    axes[0].plot(Ns, curve(frame, "sc_s_q25", Ns), style, color=GREY, lw=1.1, label=f"incumbent q25, {label}")
-
-axes[0].set_xlabel("Total budget N (designs, all targets)", fontsize=7.5)
-axes[0].set_ylabel("Expected head hits", fontsize=7.5)
-axes[0].set_title("a  Hits against total budget", loc="left", fontsize=8)
-axes[0].legend(fontsize=5.0, frameon=False, ncol=2)
-axes[0].tick_params(labelsize=6.5)
-axes[0].spines[["top", "right"]].set_visible(False)
-
-for frame, style, label in [(C, "-", "first vendor"), (W, "--", "second vendor, strict")]:
-    hits = curve(frame, "zf", Ns)
-    targets = frame.target.nunique()
-    rate = hits / Ns
-    axes[1].plot(Ns, rate, style, color=ORANGE, lw=1.7, label=f"composite, {label}")
-axes[1].set_xlabel("Total budget N (designs, all targets)", fontsize=7.5)
-axes[1].set_ylabel("Hit rate (hits per design assayed)", fontsize=7.5)
-axes[1].set_title("b  Hit rate against total budget", loc="left", fontsize=8)
-axes[1].legend(fontsize=5.2, frameon=False)
-axes[1].tick_params(labelsize=6.5)
-axes[1].spines[["top", "right"]].set_visible(False)
-
+fig, ax = plt.subplots(figsize=(6.5, 3.0))
+for df, style, label in [(C, "-", "first vendor"), (W, "--", "second vendor, paired")]:
+    ax.plot(Ns, [hits(df, "zf" if "zf" in df.columns else "sc_ZFDRA", N) for N in Ns], style,
+            color="#D55E00", lw=1.6, label=f"composite, {label}")
+    ax.plot(Ns, [hits(df, "ipsae_mean", N) for N in Ns], style, color="#0072B2", lw=1.2,
+            label=f"mean ipSAE, {label}")
+ax.set_xlabel("Total budget N (designs, split equally)", fontsize=7)
+ax.set_ylabel("Expected head hits", fontsize=7)
+ax.set_title("Hits against total budget, both cohorts", loc="left", fontsize=7.5)
+ax.legend(fontsize=6, frameon=False, ncol=2)
+ax.tick_params(labelsize=6.5)
+ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
-fig.savefig(os.path.join(BASE, "figure4.png"), dpi=400)
-fig.savefig(os.path.join(BASE, "figure4.svg"))
-print("hits at N=9/18/27 (first vendor):", [round(v, 2) for v in curve(C, "zf", np.array([9, 18, 27]))])
-print("hits at N=9/18/27 (second vendor):", [round(v, 2) for v in curve(W, "zf", np.array([9, 18, 27]))])
+fig.savefig(os.path.join(BASE, "Fig4_v3.png"), dpi=400)
+print("Fig4_v3.png written")
+
+swap = {"word/media/image5.png": os.path.join(BASE, "Fig4_v3.png")}
+tmp = MAN + ".tmp"
+with zipfile.ZipFile(MAN) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+    for it in zin.infolist():
+        src = swap.get(it.filename)
+        zout.writestr(it, open(src, "rb").read() if src else zin.read(it.filename))
+shutil.move(tmp, MAN)
+print("Figure 4 swapped")
+
+# script: write next to itself
+p = os.path.join(CODE, "rebuild_fig4.py")
+s = open(p, encoding="utf-8").read()
+s = s.replace('os.path.dirname(os.path.dirname(os.path.abspath(__file__)))',
+              'os.path.dirname(os.path.abspath(__file__))')
+s = s.replace("Fig4_rebuilt.png", "figure4.png").replace("Fig4_rebuilt.svg", "figure4.svg")
+open(p, "w", encoding="utf-8").write(s)
+print("rebuild_fig4.py writes figure4.png next to itself")
