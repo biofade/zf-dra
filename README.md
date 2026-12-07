@@ -34,7 +34,6 @@ ZF-DRA            与冻结列最大差 8.33e-17
 | `data/COHORT_238.csv` | 评价集：238 设计 / 9 靶 / 27 正例 |
 | `data/TABLE_S3_predictor_collapse.csv` | **S3**：十个预测器的崩塌率与双向一致度 |
 | `data/TABLE_S4_gated_pool.csv` | **S4**：门控池（121 设计）的三条路线排序分值 |
-| 
 
 ## `support_contacts` 的完整定义
 
@@ -47,8 +46,8 @@ ZF-DRA            与冻结列最大差 8.33e-17
 5. `rim` = 界面残基中距任一 core CA ≤ 8 Å 且非 core；
 6. `support_contacts` = rim 残基 `n_contact_atoms` 的均值。
 
-在界面残基表上重算，与 `data/physicochem_features.csv` 的最大绝对差 **1.8 × 10⁻¹⁵**，
-Spearman **1.000**。
+
+
 
 ## 两个不同的 q25（务必区分）
 
@@ -72,7 +71,7 @@ S1 预测器清单；S2 bootstrap 区间；S3 崩塌率；S4 门控池；S5 TREM
 
 data/INTERFACE_RESIDUES_238.parquet：238 个评价设计的逐残基表（CA 坐标、接触原子数、dSASA、是否界面）。
 
-im_reference.py 在这张表上运行，复现 COHORT_238.csv 的 support_contacts，238 个设计**最大绝对差 0.0**：
+rim_reference.py 在这张表上运行，复现 COHORT_238.csv 的 support_contacts，238 个设计**最大绝对差 0.0**：
 
 `
 python rim_reference.py data/INTERFACE_RESIDUES_238.parquet
