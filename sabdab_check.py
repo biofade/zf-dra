@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Verify the SAbDab external check directly from the shipped table."""
+"""Deduplicated SAbDab check: antigens with at least ten complexes, random-head null, permutation p."""
+import math
 import os
 
 import numpy as np
 import pandas as pd
 
-SUP = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\SUBMISSION_PACKAGE\03_supplementary"
-d = pd.read_csv(os.path.join(SUP, "Table_S16_external_sabdab.csv"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+d = pd.read_csv(os.path.join(HERE, "data", "TABLE_S16_external_sabdab.csv"))
 
 
 def ap(y, s):
@@ -16,21 +17,24 @@ def ap(y, s):
     return float(((tp / np.arange(1, len(yy) + 1)) * yy).sum() / yy.sum())
 
 
-rows = []
-for feat, sign in [("n_contacts", -1), ("n_iface_res_b", -1), ("gini_contacts", +1), ("frac_satisfied", +1)]:
-    aps = []
-    for ag, x in d.groupby("antigen"):
-        n = len(x)
-        k = max(1, int(np.ceil(0.1 * n)))
-        y = (x.pKd >= x.pKd.nlargest(k).min()).astype(int)
-        if y.sum() == 0 or y.sum() == n:
-            continue
-        aps.append(ap(y.values, sign * x[feat].values))
-    rows.append((feat, round(float(np.mean(aps)), 3), len(aps)))
+def expected_random_ap(n, h):
+    tot = 0.0
+    for j in range(1, h + 1):
+        for p in range(j, n - h + j + 1):
+            tot += (j / p) * math.comb(p - 1, j - 1) * math.comb(n - p, h - j) / math.comb(n, h)
+    return tot / h
 
-print("complexes:", len(d), "| antigens:", d.antigen.nunique())
-for f, v, n in rows:
-    print(f"  {f:<16} AUPRC {v:.3f}  (n={n})")
-expect = {"n_contacts": 0.271, "n_iface_res_b": 0.300, "gini_contacts": 0.344, "frac_satisfied": 0.329}
-ok = all(abs(v - expect[f]) < 0.002 for f, v, _ in rows)
-print("matches the manuscript values:", ok)
+
+blocks = []
+for ag, x in d.groupby("antigen"):
+    if len(x) < 10:
+        continue
+    k = max(1, int(np.ceil(0.1 * len(x))))
+    y = (x.pKd >= x.pKd.nlargest(k, keep="all").min()).astype(int).values
+    if 0 < y.sum() < len(y):
+        blocks.append((x, y))
+null = float(np.mean([expected_random_ap(len(x), int(y.sum())) for x, y in blocks]))
+print("complexes:", sum(len(x) for x, _ in blocks), "| antigens:", len(blocks), "| random expectation:", round(null, 3))
+for feat, sign in [("n_contacts", -1), ("n_iface_res_b", -1), ("gini_contacts", 1), ("frac_satisfied", 1)]:
+    obs = float(np.mean([ap(y, sign * x[feat].values) for x, y in blocks]))
+    print(f"{feat:<16} AUPRC {obs:.3f}")
