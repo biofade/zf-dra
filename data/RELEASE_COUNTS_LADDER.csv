@@ -1,0 +1,5 @@
+stage,count,source
+released designs,1440,design_summary
+assayed,1333,adaptyv/results
+binding call,1242,non-control with a call
+binding-positive,337,binding is true

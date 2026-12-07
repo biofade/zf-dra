@@ -50,6 +50,6 @@ print(T.to_string(index=False))
 PROV = 0.0547
 allp = sorted(list(T.p_exact) + [PROV])
 k = len(allp)
-holm = [max(allp[: i + 1][-1], (k - i) * allp[i]) for i in range(k)]
+holm = [max(max(allp[: i + 1]), (k - i) * allp[i]) for i in range(k)]
 print("family of", k, "baselines -> Holm", [round(x, 4) for x in holm])
 print("provenance p is reported from its two-instrument subset in Table S11")
