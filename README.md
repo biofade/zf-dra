@@ -51,4 +51,4 @@ Reproducible Protocol". Run every command from this directory.
 
 MIT. See `LICENSE`.
 
-The archived state corresponds to commit ef49770 of https://github.com/biofade/zf-dra.
+The archived state corresponds to commit 67c7013 of https://github.com/biofade/zf-dra.

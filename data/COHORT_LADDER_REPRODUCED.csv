@@ -1,0 +1,8 @@
+stage,manuscript,release,rule,match
+released designs,1440,1440,every row of design_summary,True
+assayed,1333,1333,every row of adaptyv/results,True
+non-control,1308,1308,results minus the 25 is_control rows,True
+binding call,1242,1242,non-control with a non-null binding field,True
+binding-positive,337,337,binding is true,True
+quantitative label,308,309,"binding, a Kd, no fit at the bound, no koff at the floor",False
+at least ten per target,238,238,the evaluation cohort of data/COHORT_238.csv,True
