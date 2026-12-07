@@ -42,8 +42,22 @@ def main(argv=None):
     a = ap_.parse_args(argv)
 
     df = pd.read_csv(a.table)
-    score = a.score or [c for c in df.columns if c not in (a.target, a.design, a.head)][-1]
-    head = a.head or [c for c in df.columns if c.lower() in ("head", "heads", "is_head", "label")][0]
+    if a.score is None or a.head is None:
+        print("--score and --head are required: the checker never guesses which column is which",
+              file=sys.stderr)
+        return 2
+    score, head = a.score, a.head
+    for col in (a.target, score, head):
+        if col not in df.columns:
+            print(f"column '{col}' not in {a.table}; columns are {list(df.columns)}", file=sys.stderr)
+            return 2
+    if df[score].isna().any():
+        print(f"{int(df[score].isna().sum())} rows have no score; drop or impute them first",
+              file=sys.stderr)
+        return 2
+    if not set(df[head].dropna().unique()) <= {0, 1, 0.0, 1.0}:
+        print(f"'{head}' must be 0/1", file=sys.stderr)
+        return 2
     df[head] = df[head].astype(float)
 
     print(f"table {a.table}: {len(df)} rows, scores '{score}', heads '{head}'")
