@@ -1,0 +1,5 @@
+feature,direction,auprc,null,p_perm
+n_contacts,negative,0.219,0.252,0.819
+n_iface_res_b,negative,0.24,0.252,0.593
+gini_contacts,positive,0.226,0.252,0.758
+frac_satisfied,positive,0.269,0.252,0.291
