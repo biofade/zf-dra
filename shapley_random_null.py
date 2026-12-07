@@ -7,7 +7,7 @@ import os
 import numpy as np
 import pandas as pd
 
-D = r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\SUBMISSION_PACKAGE\04_code_and_data\data"
+D = os.path.dirname(os.path.abspath(__file__))
 c = pd.read_csv(os.path.join(D, "COHORT_238.csv"))
 c["h"] = c.h.astype(float)
 g = c.groupby("target")
@@ -69,4 +69,4 @@ T["gap"] = T.sum_phi - (T.full - T.empty)
 print(T.round(3).to_string(index=False))
 print("\nmax |efficiency gap|:", round(float(T.gap.abs().max()), 6))
 print("column means: a %.3f b %.3f c %.3f" % (T.a.mean(), T.b.mean(), T.c.mean()))
-T.to_csv(r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\shapley_check.csv", index=False)
+T.to_csv(os.path.dirname(os.path.abspath(__file__)), index=False)

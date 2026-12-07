@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-S = pd.read_csv(os.path.join(HERE, "data", "TABLE_S21_threshold_scan.csv"))
+S = pd.read_csv(os.path.join(HERE, "data", "ABSOLUTE_KD_THRESHOLD_RESULTS.csv"))
 order = ["100 pM", "1 nM", "10 nM", "100 nM"]
 sub = S[(S.cohort == "adaptyv_238") & (S.budget == 20)]
 delta = [sub[(sub.threshold == t) & (sub.method == "ZF-DRA")].hits.sum()
