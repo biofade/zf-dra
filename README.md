@@ -11,6 +11,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python table1_tieavg.py` | Table 1 tie-averaged column |
 | `python permutation_holm.py` | Table S12 exact sign-flip p and Holm |
 | `python check_screen.py scores.csv --score s --head h` | the eight checks on any score table |
+| `python check_screen.py data/EXTERNAL_CHECK_TREM2_ORGANISER_RANKING.csv --score score --head head` | reproduces Table 3 through the checker |
 | `python evaluate.py` | Table 1 headline metrics, the paired differences, the sign tests |
 | `python score.py data/COHORT_238.csv` | prints max |reproduced - released| for `sc_ZFDRA` |
 | `python permutation.py data/COHORT_238.csv` | within-target label-permutation null and the exact sign-flip p |
