@@ -42,9 +42,9 @@ def curve(col, Ns):
 Ns = np.arange(1, 40)
 fig, ax = plt.subplots(figsize=(6.4, 3.4))
 for col, lab, colour in [("full", "full (a+b+c)", "#D55E00"), ("noThird", "without the third term", "#8FBEDC"),
-                         ("noCompact", "without compactness", "#4A4A4A"),
+                         ("noCompact", "without compactness", "#56B4E9"),
                          ("noFirst", "without the first axis", "#009E73"),
-                         ("onlyA", "first axis only", "#4A4A4A"), ("onlyB", "compactness only", "#B0B0B0"),
+                         ("onlyA", "first axis only", "#56B4E9"), ("onlyB", "compactness only", "#B0B0B0"),
                          ("onlyC", "third term only", "#B5651D")]:
     ax.plot(Ns, curve(col, Ns), color=colour, lw=1.5, label=lab)
 ax.set_xlabel("Total budget N (designs, split equally across the nine targets)", fontsize=7.5)
