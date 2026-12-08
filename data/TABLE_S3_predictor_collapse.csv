@@ -1,14 +1,14 @@
-architecture,runs,designs,zero_ipsae_pct,zero_fnat_pct,designs_any_zero_ipsae_pct,designs_worst_fnat_zero_pct,measurement_note
-afm3,6750.0,1350.0,37.3,30.2,,,
-of3,7200.0,1440.0,31.0,22.0,,,
-chai1,7200.0,1440.0,26.7,22.4,,,
-rf3,7200.0,1440.0,25.7,13.0,,,
-af3of3,7200.0,1440.0,23.6,17.7,,,
-boltz2,7200.0,1440.0,14.4,18.1,,,
-ef2fast,7200.0,1440.0,12.2,9.3,,,
-ef2full,7200.0,1440.0,9.8,7.7,,,
-odde,7200.0,1440.0,7.8,10.7,,,
-ptxv2,7200.0,1440.0,5.4,7.9,,,
-all,71550.0,1440.0,19.3,15.8,,,
-all designs,,1440.0,,,69.7,59.5,
-evaluated cohort,,238.0,,,40.8,38.7,
+architecture,runs,designs,zero_ipsae_pct,zero_fnat_pct,designs_any_zero_ipsae_pct,designs_worst_fnat_zero_pct
+afm3,6750.0,1350,37.3,30.2,,
+of3,7200.0,1440,31.0,22.0,,
+chai1,7200.0,1440,26.7,22.4,,
+rf3,7200.0,1440,25.7,13.0,,
+af3of3,7200.0,1440,23.6,17.7,,
+boltz2,7200.0,1440,14.4,18.1,,
+ef2fast,7200.0,1440,12.2,9.3,,
+ef2full,7200.0,1440,9.8,7.7,,
+odde,7200.0,1440,7.8,10.7,,
+ptxv2,7200.0,1440,5.4,7.9,,
+all,71550.0,1440,19.3,15.8,,
+all designs,,1440,,,69.7,59.5
+evaluated cohort,,238,,,40.8,38.7

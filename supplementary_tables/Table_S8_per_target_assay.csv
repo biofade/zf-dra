@@ -1,0 +1,10 @@
+target,designs,heads,analyte_state,apparent_KD
+BHRF1,12,2,monomer,no
+IL-7Ra,39,4,monomer,no
+Latent GDF-8,13,2,dimeric pro-complex,yes (60/60)
+Nipah-G,17,2,tetrameric ectodomain,yes (90/90)
+PD-L1,38,4,monomer,no
+RBX1,20,2,CUL1-RBX1 complex,no
+TREM2,44,5,monomer,no
+TrkA,19,2,monomer,no
+VEGF-A,36,4,homodimer,yes (90/90)

@@ -30,10 +30,11 @@ T = pd.DataFrame(rows)
 T["delta"] = T.composite - T.mean_ipSAE
 T = T.sort_values("delta", ascending=False)
 
-fig, axes = plt.subplots(1, 2, figsize=(6.6, 4.2),
+fig, axes = plt.subplots(1, 2, figsize=(6.6, 5.7),
                          gridspec_kw={"width_ratios": [2, 1]})
 left = T[["composite", "mean_ipSAE"]].values
 im1 = axes[0].imshow(left, cmap="Blues", vmin=0.0, vmax=1.0, aspect="auto")
+axes[0].set_title("a  within-target AP", loc="left", fontsize=7.5, fontweight="bold")
 axes[0].set_xticks([0, 1])
 axes[0].set_xticklabels(["composite", "mean ipSAE"], fontsize=7)
 axes[0].set_yticks(range(len(T)))
@@ -48,6 +49,7 @@ cb1.ax.tick_params(labelsize=6)
 
 d = T.delta.values.reshape(-1, 1)
 im2 = axes[1].imshow(d, cmap="RdBu_r", vmin=-0.8, vmax=0.8, aspect="auto")
+axes[1].set_title("b  paired difference", loc="left", fontsize=7.5, fontweight="bold")
 axes[1].set_xticks([0])
 axes[1].set_xticklabels(["ΔAP"], fontsize=7)
 axes[1].set_yticks(range(len(T)))

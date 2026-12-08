@@ -1,0 +1,10 @@
+stage,manuscript,archive,rule,reproduced here
+released designs,1440,1440,every row of the per-design manifest,yes
+assayed,1333,-,"release adaptyv/results, verified against the public table (not redistributed)",no
+non-control,1308,-,"release, minus the 25 control rows (verified)",no
+binding call,1242,-,"release, non-null binding field (verified)",no
+binding-positive,337,-,"release, binding is true (verified)",no
+adaptyv quantitative label,308,308,manifest adaptyv_kd flag (release gate gives 309),yes
+adaptyv head cohort,238,238,manifest in_adaptyv238,yes
+second-vendor cohort,221,221,manifest in_twist221,yes
+paired subset,178,178,manifest in_adaptyv238 and in_twist221; 229 designs carry a label from both vendors,yes

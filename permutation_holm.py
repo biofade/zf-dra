@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Exact paired sign-flip tests against each baseline, with the Holm correction (Table S12)."""
+"""Exact paired sign-flip tests against the four baselines, with the Holm correction.
+
+The two-instrument provenance baseline is paired on its own 231-design subset
+(Table S11); the other three use the full 238-design cohort.
+"""
 import itertools
 import os
 
@@ -7,13 +11,12 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-C = pd.read_csv(os.path.join(HERE, "data", "COHORT_238.csv"))
+DATA = os.path.join(HERE, "data")
+C = pd.read_csv(os.path.join(DATA, "COHORT_238.csv"))
 C["h"] = C.h.astype(float)
-S10 = pd.read_csv(os.path.join(HERE, "data", "TABLE_S10b_delivered_order_by_design.csv"))
+S10 = pd.read_csv(os.path.join(DATA, "TABLE_S10b_delivered_order_by_design.csv"))
 C = C.merge(S10[["full_name", "rank_pct_inv"]], on="full_name", how="left")
-S11 = pd.read_csv(os.path.join(HERE, "data", "TABLE_S11_released_final_ranking_instruments.csv"))
-C = C.merge(S11[["full_name", "rank_delivered"]], on="full_name", how="left")
-C["prov_rank"] = 1.0 - C.rank_delivered.rank(pct=True)
+S11 = pd.read_csv(os.path.join(DATA, "TABLE_S11_released_final_ranking_instruments.csv"))
 
 
 def ap(y, s):
@@ -23,35 +26,47 @@ def ap(y, s):
     return float(((tp / np.arange(1, len(yy) + 1)) * yy).sum() / yy.sum())
 
 
-def per_target(col):
-    return np.array([ap(f.h.values, f[col].values) for _, f in C.groupby("target")
+def per_target(frame, col):
+    return np.array([ap(f.h.values, f[col].values) for _, f in frame.groupby("target")
                      if f.h.sum() > 0 and f[col].notna().all()])
 
 
-base = per_target("sc_ZFDRA")
-rows = []
-for name, col in [("single-score ipSAE reference", "sc_s_q25"), ("mean ipSAE", "ipsae_mean"),
-                  ("delivered order", "rank_pct_inv")]:
-    d = base - per_target(col)
+def exact_p(d):
     obs = d.mean()
     cnt = tot = 0
     for signs in itertools.product([-1, 1], repeat=len(d)):
         tot += 1
         if abs((d * np.array(signs)).mean()) >= abs(obs) - 1e-12:
             cnt += 1
-    rows.append(dict(baseline=name, mean_diff=round(float(obs), 4), p_exact=round(cnt / tot, 4),
+    return cnt / tot, obs
+
+
+base = per_target(C, "sc_ZFDRA")
+rows = []
+for name, col in [("single-score ipSAE reference", "sc_s_q25"), ("mean ipSAE", "ipsae_mean"),
+                  ("delivered order", "rank_pct_inv")]:
+    d = base - per_target(C, col)
+    p, obs = exact_p(d)
+    rows.append(dict(baseline=name, mean=round(float(obs), 4), p_exact=round(p, 4),
                      wins=int((d > 0).sum()), ties=int((d == 0).sum()), losses=int((d < 0).sum())))
 
+# provenance baseline: equal-weight rank average of the two released instruments
+M = C.merge(S11, on="full_name", how="inner").dropna(subset=["ipSAE_ptxv2", "sc_DockQ_ptxv2"])
+for col in ("ipSAE_ptxv2", "sc_DockQ_ptxv2"):
+    M["r_" + col] = M.groupby("target")[col].transform(lambda s: s.rank(pct=True))
+M["prov"] = (M.r_ipSAE_ptxv2 + M.r_sc_DockQ_ptxv2) / 2
+d = per_target(M, "sc_ZFDRA") - per_target(M, "prov")
+p, obs = exact_p(d)
+rows.append(dict(baseline="provenance two-instrument (231 designs)", mean=round(float(obs), 4),
+                 p_exact=round(p, 4), wins=int((d > 0).sum()), ties=int((d == 0).sum()),
+                 losses=int((d < 0).sum())))
+
 T = pd.DataFrame(rows).sort_values("p_exact").reset_index(drop=True)
-m = len(T)
-T["p_holm"] = [round(max(T.p_exact[: i + 1].max(), (m - i) * T.p_exact[i]), 4) for i in range(m)]
-print(T.to_string(index=False))
-# the fourth baseline, two-instrument provenance, is computed on its own 231-design subset
-PROV = 0.0547
-allp = sorted(list(T.p_exact) + [PROV])
-k = len(allp)
-holm = []
+k = len(T)
+holm, prev = [], 0.0
 for i in range(k):
-    holm.append(min(1.0, max(holm[-1] if holm else 0.0, (k - i) * allp[i])))
-print("family of", k, "baselines -> Holm", [round(x, 4) for x in holm])
-print("provenance p is reported from its two-instrument subset in Table S11")
+    prev = max(prev, (k - i) * T.p_exact[i])
+    holm.append(round(min(1.0, prev), 4))
+T["p_holm"] = holm
+print(T.to_string(index=False))
+print("Holm family of", k, "baselines")

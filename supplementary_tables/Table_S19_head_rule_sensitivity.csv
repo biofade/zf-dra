@@ -1,0 +1,6 @@
+head_rule,heads,composite,mean_ipSAE,incumbent_q25
+top decile,27,0.586,0.445,0.422
+top 20 percent,51,0.556,0.471,0.469
+top 25 percent,62,0.558,0.491,0.482
+fixed 2 per target,18,0.608,0.434,0.406
+fixed 4 per target,36,0.526,0.451,0.432

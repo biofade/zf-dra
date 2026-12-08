@@ -10,7 +10,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python table2_budget.py` | Table 2 heads, precision, enrichment and ceiling |
 | `python table1_tieavg.py` | Table 1 tie-averaged column |
 | `python permutation_holm.py` | Table S12 exact sign-flip p and Holm |
-| `python check_screen.py scores.csv --score s --head h` | the eight checks on any score table |
+| `python check_screen.py scores.csv --score s --head h` | the endpoint, ceiling, P@k and null checks on any score table |
 | `python check_screen.py data/EXTERNAL_CHECK_TREM2_ORGANISER_RANKING.csv --score score --head head` | reproduces Table 3 through the checker |
 | `python evaluate.py` | Table 1 headline metrics, the paired differences, the sign tests |
 | `python score.py data/COHORT_238.csv` | prints max |reproduced - released| for `sc_ZFDRA` |
@@ -19,18 +19,31 @@ Reproducible Protocol". Run every command from this directory.
 | `python construction_sensitivity.py` | the construction ladder of Table S13 |
 | `python choice_loto.py` | the choice-augmented folds of Table S14 |
 | `python head_rule_sensitivity.py` | Table S19 |
+| `python numbers_appendix.py` | the axis-operator, ablation, tercile and subset values quoted in the text |
+| `python vendor_label_sensitivity.py` | Table S25: headline metrics under the vendor fit and the released refit |
+| `python gate_analysis.py` | the three gate routes, their random-ordering null and the retention table |
+| `python table_s2_bootstrap.py` | Table S2 target-bootstrap intervals |
+| `python paired_subsets.py` | the 178-design and 231-design paired comparisons |
+| `python weight_perturbation.py` | Table S18 factor-of-two weight perturbations |
+| `python variance_decomposition.py` | the run/model variance split and the cross-model head Jaccard |
+| `python zero_collapse.py` | Table S3 and the zero-collapse statistics behind Figure 2a |
 | `python detection_endpoint.py` | Figure 7c detection values |
 | `python sabdab_check.py` | Table S16b |
+| `python shapley_by_metric.py` | Table S15 Shapley attribution by metric |
+| `python shapley_random_null.py` | the Shapley random-placement null |
+| `python check_zfdra_definition.py` | recomputes the composite from the three components |
+| `python rim_reference.py` | recomputes the compactness descriptor (max diff 1.8e-15) |
 | `python cohort_counts.py` | the cohort counts recoverable from the manifest |
+| `python cohort_ladder.py` | the Table 4 ladder from the manifest (1,440 / 308 / 238 / 221 / 178) |
 | `python rebuild_fig1.py` ... `rebuild_fig7.py` | one script per figure |
 
 ## Layout
 
 - `evaluate.py`, `score.py`, `permutation.py`, `reproduce_loto.py` - headline analyses.
 - `construction_sensitivity.py`, `choice_loto.py`, `head_rule_sensitivity.py`, `sabdab_check.py`,
-  `check_zfdra_definition.py`, `rim_reference.py` - controls described in Methods.
+  `variance_decomposition.py`, `check_zfdra_definition.py`, `rim_reference.py` - controls described in Methods.
 - `rebuild_fig*.py` - one script per figure; each writes a PNG next to itself.
-- `data/RELEASE_COUNTS_1440.csv` - per-target release counts behind Table 4.
+- `data/TABLE_4_cohort_ladder.csv` - the cohort ladder of Table 4 with the source of every row.
 - `data/COHORT_MANIFEST_1440.csv` - one row per released design with its inclusion flag and exclusion reason; `cohort_counts.py` prints its counts.
 - `data/` - every table as CSV or Parquet, including `COHORT_238.csv`, `DETECTION_POOL_1242.csv`,
   `RULE_SPACE_41.csv` and `ABSOLUTE_KD_THRESHOLD_RESULTS.csv`.
@@ -47,9 +60,32 @@ Reproducible Protocol". Run every command from this directory.
 
 `data/COHORT_238.csv` holds the 238 evaluated designs with components, scores and head flags;
 `data/SCORES_CANONICAL.parquet` holds the 71,550 cofolding runs; `data/TABLE_S*.csv` mirror the
-28 supporting tables S1-S24.
+30 supporting tables S1-S25 (S11b is a lettered sub-table); TABLE_S25b_vendor_label_per_design.csv is the per-design source behind Table S25.
 
 ## License
 
 MIT. See `LICENSE`.
 
+## Supplementary tables
+
+`supplementary_tables/` mirrors the 30 CSV tables of the Supporting Information
+(S1-S25, including the lettered sub-tables S5b, S10b, S11b, S16b and S17b), so
+that every table cited in the manuscript can be read without opening the DOCX.
+
+## Tools
+
+`tools/audit_report.py` implements the eight-check protocol as a command-line
+tool for any score table (design id, target, score, binary head or continuous
+measured value), with optional negative-control, weight-perturbation and
+leave-one-target-out checks.  `tools/selftest.py` reproduces sixteen published
+values on three tables (the 238-design cohort, the TREM2 single campaign and the
+SAbDab external table).  `tools/zero_aware.py` is the zero-aware aggregation
+experiment described in `tools/RESULTS_zero_aware.md`.
+
+## Snapshot
+
+This repository hosts the archive reviewed with the manuscript.  The snapshot
+is tagged `v1.0.0`; the tag (or the commit it points to) is the citable
+identifier.  Files under `data/` are byte-identical to the ones shipped in the
+submission package, and `SHA256SUMS.txt` in the submission package lists their
+digests.

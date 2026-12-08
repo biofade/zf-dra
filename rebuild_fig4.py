@@ -23,7 +23,7 @@ def hits(df, col, N):
     for t in T:
         s = df[df.target == t].copy()
         s["_s"] = s[col].values
-        s = s.sort_values("_s", ascending=False)
+        s = s.sort_values("_s", ascending=False, kind="stable")
         k = min(len(s), per)
         lo = int(np.floor(k))
         tot += s.h.values[:lo].sum() + ((k - lo) * s.h.values[lo] if lo < len(s) else 0)

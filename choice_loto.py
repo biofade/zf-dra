@@ -22,6 +22,30 @@ def ap(y, s):
     return float(((tp / np.arange(1, len(hits) + 1)) * hits).sum() / hits.sum())
 
 
+def dedupe(grid, axes, signs, third):
+    """Keep one representative of every mathematically distinct rule.
+
+    Two entries are equivalent when the weight a feature effectively carries is
+    identical after normalisation: a zero weight makes that feature's sign
+    irrelevant, and a zero third weight makes its presence irrelevant.
+    """
+    seen, keep = set(), []
+    for params in grid:
+        a, w, s, t = params
+        w1, w2, w3 = w
+        coeff = {a: w1, "rim": (1.0 if s == "negative" else -1.0) * w2}
+        if third[t]:
+            coeff["fnat"] = w3
+        coeff = {k: v for k, v in coeff.items() if v != 0}
+        m = max(abs(v) for v in coeff.values())
+        key = (a, tuple(sorted((k, round(v / m, 6)) for k, v in coeff.items())))
+        if key in seen:
+            continue
+        seen.add(key)
+        keep.append(params)
+    return keep
+
+
 def main():
     c = pd.read_csv(os.path.join(DATA, "COHORT_238.csv"))
     c["h"] = c.h.astype(float)
@@ -37,8 +61,10 @@ def main():
     weights = [(2, 1, 1), (2, 0, 1), (1, 1, 0), (2, 1, 0), (4, 1, 1), (1, 2, 2)]
     signs = {"negative": "r_neg", "positive": "r_pos"}
     third = {"with": "r_fnat", "without": None}
-    space = list(itertools.product(axes, weights, signs, third))
-    print("rules in the augmented space:", len(space))
+    grid = list(itertools.product(axes, weights, signs, third))
+    print("entries in the augmented grid:", len(grid))
+    space = dedupe(grid, axes, signs, third)
+    print("mathematically distinct rules:", len(space))
 
     def build(params):
         a, w, s, t = params
@@ -54,7 +80,7 @@ def main():
                           if x.h.sum() > 0]))
     print(f"frozen rule macro AP: {base:.3f}")
 
-    held, picked = [], []
+    held, picked, firsts = [], [], []
     for hold in sorted(c.target.unique()):
         best, best_ap = None, -1.0
         for params in space:
@@ -69,11 +95,13 @@ def main():
         if hold_frame.h.sum() == 0:
             continue
         held.append(ap(hold_frame.h.values, hold_frame._cand.values))
+        firsts.append(int(hold_frame.loc[hold_frame._cand.idxmax(), "h"]))
         picked.append(best)
         print(f"  held out {hold:<14} picked {best[0]}/{best[2]}/{best[3]:<7} held-out {held[-1]:.3f}")
 
     print(f"\nchoice-augmented LOTO macro AP: {np.mean(held):.3f} over {len(held)} folds")
     print(f"difference from the frozen rule: {np.mean(held) - base:+.3f}")
+    print(f"held-out first-place heads: {sum(firsts)} of {len(firsts)}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+variant,macro_AP
+published rule,0.586
+compactness entered positively,0.383
+first axis = mean ipSAE,0.524
+composite with first axis replaced by negated interface RMSD,0.422
+"two axes, no third term",0.57
+first axis alone,0.449
+incumbent min-direction q25,0.422

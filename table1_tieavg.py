@@ -16,24 +16,30 @@ C["zf"] = (C.a + 0.5 * C.b + 0.5 * C.c) / 2
 C["noCompact"] = (C.a + 0.5 * C.c) / 1.5
 C["axisMean"] = (g.ipsae_mean.transform(lambda s: s.rank(pct=True)) + 0.5 * C.b + 0.5 * C.c) / 2
 
+H = C.h.to_numpy(float)
+GROUPS = [ix.to_numpy() for _, ix in C.groupby("target").groups.items()
+          if C.loc[ix, "h"].sum() > 0]
 
-def ap(y, s):
-    o = np.argsort(-np.asarray(s, float), kind="stable")
-    yy = np.asarray(y, float)[o]
+
+def ap_at(y, order):
+    yy = y[order]
     tp = np.cumsum(yy)
     return float(((tp / np.arange(1, len(yy) + 1)) * yy).sum() / yy.sum())
 
 
 def macro(col):
-    return round(float(np.mean([ap(f.h.values, f[col].values) for _, f in C.groupby("target") if f.h.sum() > 0])), 3)
+    s = C[col].to_numpy(float)
+    return round(float(np.mean([ap_at(H, ix[np.argsort(-s[ix], kind="stable")]) for ix in GROUPS])), 3)
 
 
 def tie(col, draws=4000):
+    """Tie-averaged metric: random jitter breaks the coarse lattice, seed 0."""
     rng = np.random.default_rng(0)
+    base = C[col].to_numpy(float)
     vals = []
     for _ in range(draws):
-        C["_j"] = C[col].values + rng.normal(0, 1e-9, len(C))
-        vals.append(np.mean([ap(f.h.values, f._j.values) for _, f in C.groupby("target") if f.h.sum() > 0]))
+        s = base + rng.normal(0, 1e-9, len(base))
+        vals.append(np.mean([ap_at(H, ix[np.argsort(-s[ix], kind="stable")]) for ix in GROUPS]))
     return round(float(np.mean(vals)), 3)
 
 
@@ -47,4 +53,4 @@ S10 = pd.read_csv(os.path.join(HERE, "data", "TABLE_S10b_delivered_order_by_desi
 C["arm3"] = S7.arm3.values
 C["rank_inv"] = S10.rank_pct_inv.values
 for name, col in [("reconstructed three-arm", "arm3"), ("pooled campaign rank", "rank_inv")]:
-    print(f"{name:<30} single {macro(col):.3f}  tie-averaged {tie(col, draws=1000):.3f}")
+    print(f"{name:<30} single {macro(col):.3f}  tie-averaged {tie(col):.3f}")

@@ -18,9 +18,9 @@ C["b"] = g.support_contacts.transform(lambda s: (-s).rank(pct=True))
 C["c"] = g.fnat_min.transform(lambda s: s.rank(pct=True))
 C["zf"] = (C.a + 0.5 * C.b + 0.5 * C.c) / 2
 T = sorted(C.target.unique())
-STEPS = [("released campaign", "1,440 / 16"), ("assayed", "1,333 / 16"), ("non-control", "1,308 / 16"),
+STEPS = [("released campaign", "1,440 / 16"), ("assayed", "1,333 / 15"), ("non-control", "1,308 / 15"),
          ("binding call", "1,242 / 15"), ("binding-positive", "337 / 14"), ("quantitative label", "308 / 14"),
-         ("all four inputs", "254 / 14"), ("at least ten per target", "238 / 9")]
+         ("adaptyv head cohort", "238 / 9")]
 
 
 def hits(col, N):
@@ -29,7 +29,7 @@ def hits(col, N):
     for t in T:
         s = C[C.target == t].copy()
         s["_s"] = col[s.index]
-        s = s.sort_values("_s", ascending=False)
+        s = s.sort_values("_s", ascending=False, kind="stable")
         k = min(len(s), per)
         lo = int(np.floor(k))
         tot += s.h.values[:lo].sum() + ((k - lo) * s.h.values[lo] if lo < len(s) else 0)

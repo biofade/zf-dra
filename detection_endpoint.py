@@ -37,3 +37,13 @@ for _ in range(1000):
     nulls.append(np.mean([ap(f.binding.values, f["two"].values) for _, f in d.groupby("target")
                           if f.binding.sum() > 0]))
 print("permutation null 95th percentile:", round(float(np.percentile(nulls, 95)), 3))
+
+d = []
+for t, f in P.groupby("target"):
+    if f.binding.sum() > 0:
+        d.append(ap(f.binding.values, f.r_ip.values) - ap(f.binding.values, f["two"].values))
+d = np.array(d)
+rng = np.random.default_rng(0)
+boots = [np.mean(rng.choice(d, len(d))) for _ in range(2000)]
+print("paired ipSAE minus two-axis: %+.3f [%.3f, %.3f] over %d targets" %
+      (d.mean(), np.percentile(boots, 2.5), np.percentile(boots, 97.5), len(d)))

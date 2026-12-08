@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Leave-one-target-out selection over the 41-rule space in data/RULE_SPACE_41.csv."""
+"""Leave-one-target-out selection over the rule space in data/RULE_SPACE_41.csv.
+
+The CSV holds the 33 mathematically distinct rules of the original 41-entry grid;
+the eight entries that duplicate another rule after weight normalisation were removed
+(see Supplementary Table S22).
+"""
 import numpy as np
 import pandas as pd
 
@@ -53,7 +58,9 @@ if __name__ == "__main__":
                 best = (v, r)
         te = test.copy()
         te["_s"] = score(te, best[1]["axes"], str(best[1]["weights"]), best[1].get("sign", "neg"))
-        out.append((t, best[1]["rule_id"], round(ap(te.h.values, te._s.values), 3)))
-    df = pd.DataFrame(out, columns=["held_out", "rule", "test_AP"])
+        out.append((t, best[1]["rule_id"], round(ap(te.h.values, te._s.values), 3),
+                    int(te.loc[te._s.idxmax(), "h"])))
+    df = pd.DataFrame(out, columns=["held_out", "rule", "test_AP", "test_first"])
     print(df.to_string(index=False))
     print("mean held-out AP:", round(df.test_AP.mean(), 3))
+    print("held-out first-place heads:", int(df.test_first.sum()), "of", len(df))

@@ -1,0 +1,10 @@
+stage,designs,targets,source
+released designs,1440,16,every row of the per-design manifest
+assayed,1333,15,"public release adaptyv/results: one target has no assay row (quoted, not redistributed)"
+non-control,1308,15,public release: 25 control wells excluded (quoted)
+binding call,1242,15,public release: 66 designs carry no final binding call (quoted)
+binding-positive,337,14,public release: experimental binder call (quoted)
+quantitative label,308,14,manifest adaptyv_kd flag; the release fit gate gives 309
+adaptyv head cohort,238,9,"manifest exclusion column: 43 designs assigned to the second-vendor cohort, 27 outside both"
+second-vendor cohort,221,9,manifest in_twist221
+paired subset,178,8,in_adaptyv238 and in_twist221 (229 designs carry a label from both vendors)
