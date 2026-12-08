@@ -63,7 +63,7 @@ C["tercile"] = pd.qcut(C.binder_length, 3, labels=["short", "middle", "long"])
 terc = [(str(k), macro(g, "sc_ZFDRA"), macro(g, "binder_length")) for k, g in C.groupby("tercile", observed=True)]
 tasks = [("ipSAE (detection)", round(dmacro("r_ip"), 3)), ("two-axis (detection)", round(dmacro("two"), 3)), ("ipSAE (screening)", macro(C, "ipsae_mean")), ("three-axis (screening)", macro(C, "sc_ZFDRA"))]
 
-fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.6))
+fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.6))
 x = np.arange(len(folds))
 axes[0].bar(x - 0.19, [f[1] for f in folds], 0.36, color="#D55E00", label="composite")
 axes[0].bar(x + 0.19, [f[2] for f in folds], 0.36, color="#0072B2", label="mean ipSAE")
@@ -88,19 +88,8 @@ axes[1].spines[["top", "right"]].set_visible(False)
 
 pos = [0.0, 0.55, 1.65, 2.20]
 cols = ["#0072B2", "#8FBEDC", "#0072B2", "#D55E00"]
-axes[2].bar(pos, [v for _, v in tasks], 0.48, color=cols)
-for pp, (_, v) in zip(pos, tasks):
-    axes[2].text(pp, v + 0.012, f"{v:.3f}", ha="center", fontsize=5)
-axes[2].plot([-0.42, 0.95], [DET_NULL, DET_NULL], color="#4A4A4A", ls=":", lw=0.8)
-axes[2].text(1.10, DET_NULL - 0.006, f"null {DET_NULL:.3f}", ha="center", va="top", fontsize=4.6,
-             color="#4A4A4A", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
-axes[2].set_xticks(pos)
-axes[2].set_xticklabels([t[0] for t in tasks], fontsize=5.2, rotation=20)
-axes[2].set_ylim(0, 0.68)
-axes[2].set_title("c  the two tasks", loc="left", fontsize=7)
-axes[2].set_ylabel("Macro average precision", fontsize=6.5)
-axes[2].tick_params(labelsize=5.5)
-axes[2].spines[["top", "right"]].set_visible(False)
+
 plt.subplots_adjust(bottom=0.28, wspace=0.45)
-fig.savefig(os.path.join(HERE, "figure5.png"), dpi=400)
+fig.savefig(os.path.join(HERE, "figure5.png"), dpi=600)
+fig.savefig(os.path.join(HERE, "figure5.pdf"))
 print("figure5.png written:", [round(v, 3) for _, v in tasks])

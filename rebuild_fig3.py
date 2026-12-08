@@ -96,5 +96,6 @@ ax1.set_title("b  Ablation across the budget (N = 1\u201339)", loc="left",
               fontsize=7.5, fontweight="bold")
 
 plt.tight_layout()
-fig.savefig(os.path.join(HERE, "figure3.png"), dpi=400)
+fig.savefig(os.path.join(HERE, "figure3.png"), dpi=600)
+fig.savefig(os.path.join(HERE, "figure3.pdf"))
 print("figure3.png written; bar values:", [round(v, 3) for v in vals])

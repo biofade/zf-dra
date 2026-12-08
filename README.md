@@ -21,7 +21,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python head_rule_sensitivity.py` | Table S19 |
 | `python zero_aware.py` | the zero-aware aggregation experiment behind Table S26 (writes out/) |
 | `python audit_report.py --input scores.csv --id design_id --target target --score s --head h` | the eight-check audit report for any score table |
-| `python selftest_audit.py` | sixteen published values reproduced on three score tables |
+| `python selftest_audit.py` | eighteen reference values reproduced on three score tables |
 | `python numbers_appendix.py` | the axis-operator, ablation, tercile and subset values quoted in the text |
 | `python vendor_label_sensitivity.py` | Table S25: headline metrics under the vendor fit and the released refit |
 | `python gate_analysis.py` | the three gate routes, their random-ordering null and the retention table |
@@ -30,7 +30,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python weight_perturbation.py` | Table S18 factor-of-two weight perturbations |
 | `python variance_decomposition.py` | the run/model variance split and the cross-model head Jaccard |
 | `python zero_collapse.py` | Table S3 and the zero-collapse statistics behind Figure 2a |
-| `python detection_endpoint.py` | Figure 7c detection values |
+| `python detection_endpoint.py` | Figure 2d detection values |
 | `python sabdab_check.py` | Table S16b |
 | `python shapley_by_metric.py` | Table S15 Shapley attribution by metric |
 | `python shapley_random_null.py` | the Shapley random-placement null |

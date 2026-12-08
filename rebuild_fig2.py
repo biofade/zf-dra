@@ -145,7 +145,8 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.set_title("d  Task ordering of constructions", loc="left", fontsize=7.5, fontweight="bold")
 
 plt.tight_layout()
-fig.savefig(os.path.join(HERE, "figure2.png"), dpi=400)
+fig.savefig(os.path.join(HERE, "figure2.png"), dpi=600)
+fig.savefig(os.path.join(HERE, "figure2.pdf"))
 print("figure2.png written")
 print("a: all-run zero rate", float(S3.loc[S3.architecture == "all", "zero_ipsae_pct"].iloc[0]),
       "range", float(z.zero_ipsae_pct.min()), float(z.zero_ipsae_pct.max()))

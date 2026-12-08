@@ -1,0 +1,6 @@
+metric,released refit,vendor fit
+designs with this label,238,230
+composite macro AP,0.586,0.406
+mean ipSAE macro AP,0.445,0.351
+ipSAE q25 macro AP,0.422,0.336
+first-place heads,7/9,4/9

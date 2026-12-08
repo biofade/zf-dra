@@ -42,6 +42,7 @@ ax.legend(fontsize=6, frameon=False, ncol=2)
 ax.tick_params(labelsize=6.5)
 ax.spines[["top", "right"]].set_visible(False)
 plt.tight_layout()
-fig.savefig(os.path.join(HERE, "figure4.png"), dpi=400)
+fig.savefig(os.path.join(HERE, "figure4.png"), dpi=600)
+fig.savefig(os.path.join(HERE, "figure4.pdf"))
 print("figure4.png written; N=9 first vendor:", round(hits(C, "zf", 9), 2),
       "| 178 subset:", round(hits(W, "zf", 9), 2))
