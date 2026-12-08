@@ -19,6 +19,8 @@ Reproducible Protocol". Run every command from this directory.
 | `python construction_sensitivity.py` | the construction ladder of Table S13 |
 | `python choice_loto.py` | the choice-augmented folds of Table S14 |
 | `python head_rule_sensitivity.py` | Table S19 |
+| `python audit_report.py --input scores.csv --id design_id --target target --score s --head h` | the eight-check audit report for any score table |
+| `python selftest_audit.py` | sixteen published values reproduced on three score tables |
 | `python numbers_appendix.py` | the axis-operator, ablation, tercile and subset values quoted in the text |
 | `python vendor_label_sensitivity.py` | Table S25: headline metrics under the vendor fit and the released refit |
 | `python gate_analysis.py` | the three gate routes, their random-ordering null and the retention table |
@@ -60,7 +62,7 @@ Reproducible Protocol". Run every command from this directory.
 
 `data/COHORT_238.csv` holds the 238 evaluated designs with components, scores and head flags;
 `data/SCORES_CANONICAL.parquet` holds the 71,550 cofolding runs; `data/TABLE_S*.csv` mirror the
-30 supporting tables S1-S25 (S11b is a lettered sub-table); TABLE_S25b_vendor_label_per_design.csv is the per-design source behind Table S25.
+31 supporting tables S1-S26 (S11b is a lettered sub-table); TABLE_S25b_vendor_label_per_design.csv is the per-design source behind Table S25.
 
 ## License
 
@@ -68,24 +70,25 @@ MIT. See `LICENSE`.
 
 ## Supplementary tables
 
-`supplementary_tables/` mirrors the 30 CSV tables of the Supporting Information
-(S1-S25, including the lettered sub-tables S5b, S10b, S11b, S16b and S17b), so
+`supplementary_tables/` mirrors the 31 CSV tables of the Supporting Information
+(S1-S26, including the lettered sub-tables S5b, S10b, S11b, S16b and S17b), so
 that every table cited in the manuscript can be read without opening the DOCX.
 
 ## Tools
 
-`tools/audit_report.py` implements the eight-check protocol as a command-line
-tool for any score table (design id, target, score, binary head or continuous
-measured value), with optional negative-control, weight-perturbation and
-leave-one-target-out checks.  `tools/selftest.py` reproduces sixteen published
-values on three tables (the 238-design cohort, the TREM2 single campaign and the
-SAbDab external table).  `tools/zero_aware.py` is the zero-aware aggregation
-experiment described in `tools/RESULTS_zero_aware.md`.
+`audit_report.py` implements the eight-check protocol as a command-line tool for
+any score table (design id, target, score, binary head or continuous measured
+value), with optional negative-control, weight-perturbation and
+leave-one-target-out checks; `selftest_audit.py` reproduces sixteen published
+values with it on three score tables (the 238-design cohort, the TREM2 single
+campaign and the SAbDab external table).  `tools/zero_aware.py` is the
+zero-aware aggregation experiment behind Supplementary Table S26, with its
+numbers in `tools/RESULTS_zero_aware.md`.
 
 ## Snapshot
 
 This repository hosts the archive reviewed with the manuscript.  The snapshot
-is tagged `v1.0.0`; the tag (or the commit it points to) is the citable
+is tagged `v1.1.0`; the tag (or the commit it points to) is the citable
 identifier.  Files under `data/` are byte-identical to the ones shipped in the
 submission package, and `SHA256SUMS.txt` in the submission package lists their
 digests.

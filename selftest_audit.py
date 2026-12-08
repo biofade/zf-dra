@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "..", "SUBMISSION_PACKAGE", "04_code_and_data", "data")
+DATA = os.path.join(HERE, "data")
 PY = sys.executable
 
 

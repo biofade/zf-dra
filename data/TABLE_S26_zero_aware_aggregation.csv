@@ -1,0 +1,7 @@
+first axis,composite macro AP,first-place heads,note
+25th percentile of all runs (reported),0.586,7/9,manuscript axis
+25th percentile of the non-zero runs,0.535,6/9,zeros excluded
+rank mean of non-zero fraction and non-zero q25,0.504,5/9,two-part axis
+fraction of runs above 0.3,0.430,4/9,
+fraction of runs above zero,0.421,3/9,
+leave-one-target-out re-selection over the 15 rules,0.485,5/9,"manuscript LOTO 0.540, 6/9"
