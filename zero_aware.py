@@ -27,8 +27,13 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = (r"F:\DSH_Galatea\Affinity_Intelligence\LIFT99_PAPER\SUBMISSION_PACKAGE"
-        r"\04_code_and_data\data")
+# default data directory: the archive beside this script, or its own data/ folder
+_CANDIDATES = [os.path.join(HERE, "data"),
+               os.path.join(HERE, "..", "data"),
+               os.path.join(HERE, "..", "SUBMISSION_PACKAGE", "04_code_and_data", "data")]
+DATA = next((os.path.abspath(p) for p in _CANDIDATES if os.path.isdir(p)), None)
+if DATA is None:
+    raise SystemExit("could not find the archive data directory; pass --data")
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 
@@ -69,6 +74,18 @@ def paired(a, b, n_boot=1000, seed=0):
             cnt += 1
     return d.mean(), lo, hi, wins, ties, losses, p, cnt / 2 ** len(d)
 
+
+import argparse
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--data", default=None, help="archive data directory")
+_ap.add_argument("--out", default=None, help="output directory")
+_args = _ap.parse_args()
+if _args.data:
+    DATA = os.path.abspath(_args.data)
+if _args.out:
+    OUT = os.path.abspath(_args.out)
+    os.makedirs(OUT, exist_ok=True)
 
 C = pd.read_csv(os.path.join(DATA, "COHORT_238.csv"))
 C["h"] = C.h.astype(float)

@@ -66,6 +66,17 @@ def pooled_ap(df, score_col):
     return average_precision(df["is_head"].values, df[score_col].values)
 
 
+def expected_random_ap(n, h):
+    """Exact expected average precision of a random ordering (Bestgen 2015)."""
+    if h <= 0 or h >= n:
+        return float("nan")
+    tot = 0.0
+    for j in range(1, h + 1):
+        for p in range(j, n - h + j + 1):
+            tot += (j / p) * math.comb(p - 1, j - 1) * math.comb(n - p, h - j) / math.comb(n, h)
+    return tot / h
+
+
 def bootstrap_ci(d, n_boot=1000, seed=0):
     rng = np.random.default_rng(seed)
     boot = [rng.choice(d, size=len(d), replace=True).mean() for _ in range(n_boot)]
@@ -180,6 +191,13 @@ def ceiling_table(df, ks):
             prec.append(min(k, h) / min(k, n))
         rows.append({"k": k, "attainable_precision": float(np.mean(prec))})
     return rows
+
+
+def random_ap_macro(df):
+    """Macro expected AP of a random ordering, exact per target."""
+    vals = [expected_random_ap(len(g), int(g["is_head"].sum())) for _, g in df.groupby("target")]
+    vals = [v for v in vals if np.isfinite(v)]
+    return float(np.mean(vals)) if vals else float("nan")
 
 
 def budget_table(df, fractions):
@@ -355,6 +373,7 @@ def main():
     report = {"input": os.path.basename(args.input), "score": args.score}
     report["check1"] = check1(df.assign(score=df[score_col]))
     report["check2"] = ceiling_table(df.assign(score=df[score_col]), [1, 2, 3, 5, 10, 20])
+    report["random_ap_macro"] = random_ap_macro(df.assign(score=df[score_col]))
     budget, prevalence = budget_table(df.assign(score=df[score_col]), [1, 0.1, 0.2])
     report["check3"] = {"rows": budget, "prevalence": prevalence}
     baselines = baselines_requested
@@ -395,26 +414,41 @@ def main():
         obs, p = exact_permutation_single_target(df["is_head"].values, df[score_col].values)
         report["single_target_exact"] = {"ap": obs, "p": p}
 
+    # ---------------- statuses: PASS / WARN / NA
+    n_targets = int(df.target.nunique())
+    n_heads = int(df["is_head"].sum())
+    statuses = {}
+    statuses[1] = "PASS" if (n_targets >= 5 and n_heads >= 10) else (
+        "WARN" if n_targets >= 2 and n_heads >= 2 else "NA")
+    statuses[2] = "PASS" if n_targets >= 1 and n_heads >= 1 else "WARN"
+    statuses[3] = "PASS" if n_targets >= 2 else "WARN"
+    statuses[4] = "NA" if not report["check4"] else ("PASS" if n_targets >= 5 else "WARN")
+    statuses[5] = statuses[4]
+    statuses[6] = "NA" if not report["check6"] else "PASS"
+    statuses[7] = "NA" if not report["check7"] else "PASS"
+    statuses[8] = "NA" if not report["check8"] else "PASS"
+    report["statuses"] = statuses
+
     # ---------------- print
     def status(x):
-        return "PASS" if x else "NA"
+        return statuses.get(x, "NA")
 
     c1 = report["check1"]
     print(f"input: {report['input']} | score: {args.score}")
     print(f"designs {c1['designs']} | targets {c1['targets']} | heads {c1['heads']}")
-    print(f"\nCHECK 1  endpoint and ranking  [{status(c1)}]")
+    print(f"\nCHECK 1  endpoint and ranking  [{status(1)}]")
     print(f"  within-target macro AP {c1['macro_ap']:.3f} | pooled AP {c1['pooled_ap']:.3f}")
     for r in c1["per_target"]:
         print(f"    {r['target']:<14} n={r['designs']:>3} heads={r['heads']:>2} AP={r['ap']:.3f}")
-    print(f"\nCHECK 2  attainable ceiling  [PASS]")
+    print(f"\nCHECK 2  attainable ceiling  [{status(2)}]  (expected random AP {report["random_ap_macro"]:.4f})")
     for r in report["check2"]:
         print(f"  k={r['k']:<3} attainable precision {r['attainable_precision']:.3f}")
-    print(f"\nCHECK 3  budget in assays  [PASS]  (prevalence {prevalence:.4f})")
+    print(f"\nCHECK 3  budget in assays  [{status(3)}]  (prevalence {prevalence:.4f})")
     for r in report["check3"]["rows"]:
         print(f"  {r['budget']:<16} assays {r['assays']:>3} hits {r['hits']:>3} "
               f"P@k {r['p_at_k']:.3f} random {r['random_hits']:.2f} EF {r['ef']:.2f}")
     if report["check4"]:
-        print(f"\nCHECK 4/5  provenance baseline and paired inference  [PASS]")
+        print(f"\nCHECK 4/5  provenance baseline and paired inference  [{status(4)}]")
         for r in report["check4"]:
             holm_s = f" holm {r['holm']:.3f}" if "holm" in r else ""
             print(f"  vs {r['baseline']:<18} {r['mean_delta']:+.3f} "
@@ -423,16 +457,16 @@ def main():
                   f"exact p {_fmt(r['exact_sign_flip_p'])}{holm_s}")
     else:
         print("\nCHECK 4/5  provenance baseline and paired inference  [NA]")
-    print(f"\nCHECK 6  negative controls  [{status(report['check6'])}]")
+    print(f"\nCHECK 6  negative controls  [{status(6)}]")
     if report["check6"]:
         r = report["check6"]
         print(f"  control macro AP {r['macro_ap']:.3f} against random {r['prevalence']:.4f} "
               f"({r['designs']} designs / {r['targets']} targets)")
-    print(f"\nCHECK 7  weight perturbation  [{status(report['check7'])}]")
+    print(f"\nCHECK 7  weight perturbation  [{status(7)}]")
     if report["check7"]:
         r = report["check7"]
         print(f"  base {r['base']:.3f} | range over 2x weight changes {r['min']:.3f}-{r['max']:.3f}")
-    print(f"\nCHECK 8  leave-one-target-out re-selection  [{status(report['check8'])}]")
+    print(f"\nCHECK 8  leave-one-target-out re-selection  [{status(8)}]")
     if report["check8"]:
         r = report["check8"]
         print(f"  held-out macro AP {r['mean']:.3f} | first-place heads {r['firsts']}/{len(r['folds'])}")

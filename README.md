@@ -19,6 +19,7 @@ Reproducible Protocol". Run every command from this directory.
 | `python construction_sensitivity.py` | the construction ladder of Table S13 |
 | `python choice_loto.py` | the choice-augmented folds of Table S14 |
 | `python head_rule_sensitivity.py` | Table S19 |
+| `python zero_aware.py` | the zero-aware aggregation experiment behind Table S26 (writes out/) |
 | `python audit_report.py --input scores.csv --id design_id --target target --score s --head h` | the eight-check audit report for any score table |
 | `python selftest_audit.py` | sixteen published values reproduced on three score tables |
 | `python numbers_appendix.py` | the axis-operator, ablation, tercile and subset values quoted in the text |
@@ -73,22 +74,23 @@ MIT. See `LICENSE`.
 `supplementary_tables/` mirrors the 31 CSV tables of the Supporting Information
 (S1-S26, including the lettered sub-tables S5b, S10b, S11b, S16b and S17b), so
 that every table cited in the manuscript can be read without opening the DOCX.
+The per-design zero-aware table is `data/TABLE_S26b_zero_aware_per_design.csv`.
 
 ## Tools
 
-`audit_report.py` implements the eight-check protocol as a command-line tool for
-any score table (design id, target, score, binary head or continuous measured
-value), with optional negative-control, weight-perturbation and
-leave-one-target-out checks; `selftest_audit.py` reproduces sixteen published
-values with it on three score tables (the 238-design cohort, the TREM2 single
-campaign and the SAbDab external table).  `tools/zero_aware.py` is the
-zero-aware aggregation experiment behind Supplementary Table S26, with its
-numbers in `tools/RESULTS_zero_aware.md`.
+`audit_report.py` implements the eight-check protocol for any score table, with
+PASS / WARN / NA statuses, exact sign-flip and permutation tests where
+enumeration is affordable, and the exact expected average precision of a random
+ordering; `selftest_audit.py` reproduces eighteen reference values on three
+tables (the 238-design cohort, the TREM2 campaign and the SAbDab table) and
+exits nonzero on any regression.  `zero_aware.py` is the zero-aware aggregation
+experiment behind Table S26 and writes its per-design table to `out/`; the
+numbers are summarised in `tools/RESULTS_zero_aware.md`.
 
 ## Snapshot
 
 This repository hosts the archive reviewed with the manuscript.  The snapshot
-is tagged `v1.1.0`; the tag (or the commit it points to) is the citable
+is tagged `v1.1.1`; the tag (or the commit it points to) is the citable
 identifier.  Files under `data/` are byte-identical to the ones shipped in the
 submission package, and `SHA256SUMS.txt` in the submission package lists their
 digests.

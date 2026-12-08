@@ -93,6 +93,11 @@ check("composite rebuilt from components 0.586", close(d["check1"]["macro_ap"], 
 check("weight perturbation 0.517-0.586",
       close(d["check7"]["min"], 0.517) and close(d["check7"]["max"], 0.586),
       f"{d['check7']['min']:.3f}-{d['check7']['max']:.3f}")
+check("expected random AP 0.2309",
+      close(d.get("random_ap_macro"), 0.2309, 1e-3), f"{d.get('random_ap_macro')}")
+check("paired interval -0.021 to +0.338",
+      close(base["ipsae_mean"]["ci_low"], -0.021, 1e-3)
+      and close(base["ipsae_mean"]["ci_high"], 0.338, 1e-3))
 check("LOTO 0.539 / 6 firsts",
       close(d["check8"]["mean"], 0.539) and d["check8"]["firsts"] == 6,
       f"{d['check8']['mean']:.3f}, {d['check8']['firsts']}/9")
